@@ -1,0 +1,42 @@
+.site-page .search-content { width: min(calc(100% - 48px), 1120px); max-width: none; margin-inline: auto; padding-block: 32px 64px; min-height: 52vh; }
+.search-breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; color: var(--academic-muted); font-size: 13px; }
+.search-breadcrumb a { color: var(--academic-blue); }
+.search-heading { margin-bottom: 24px; }
+.search-heading h1 { margin: 0 0 12px; color: var(--academic-blue); font-family: var(--site-heading-font); font-size: var(--site-section-title-size); font-weight: 600; line-height: 1.35; }
+.search-heading > p { margin: 0; color: var(--academic-muted); font-size: 14px; line-height: 1.7; }
+.site-search-form--page { width: min(100%, 600px); height: 48px; margin-bottom: 28px; }
+.site-search-form--page input { font-size: 16px; }
+.site-search-form--page button { height: 48px; padding-inline: 18px; color: #fff; background: var(--academic-blue); font-size: 14px; }
+.site-search-form--page button:hover { background: #173b66; }
+.search-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 0 22px; font-size: 14px; }
+.search-filters a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--academic-line); color: var(--academic-blue); }
+.search-filters a:hover { background: #edf2f8; }
+.search-filters a[aria-current="page"] { border-color: var(--academic-blue); background: var(--academic-blue); color: #fff; }
+.search-filters a:focus-visible { outline: 2px solid var(--academic-blue); outline-offset: 3px; }
+.search-filters span { font-variant-numeric: tabular-nums; }
+.search-summary { margin: 0; padding-bottom: 18px; color: var(--academic-muted); border-bottom: 1px solid var(--academic-line); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+.search-summary strong { color: var(--academic-ink); font-weight: 500; }
+.search-results { margin: 0; padding: 0; list-style: none; }
+.search-result { padding-block: 19px; border-bottom: 1px solid var(--academic-line); }
+.search-result-section { margin: 0 0 6px; color: var(--academic-muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.search-result h2 { margin: 0 0 8px; color: var(--academic-blue); font-family: var(--site-body-font); font-size: 18px; font-weight: 500; line-height: 1.65; overflow-wrap: anywhere; }
+.search-result h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.search-result-snippet { margin: 0; color: #596573; font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+.search-result mark { padding: 0; color: var(--academic-blue); background: #eaf0f7; font-weight: 600; }
+.search-empty { padding-block: 32px; color: var(--academic-muted); }
+.search-empty h2 { margin: 0 0 12px; color: var(--academic-ink); font-size: 18px; font-weight: 500; }
+.search-empty p { margin: 0; font-size: 14px; line-height: 1.8; }
+.search-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding-top: 28px; font-size: 14px; }
+.search-pagination :is(a, span) { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--academic-line); color: var(--academic-blue); }
+.search-pagination [aria-current="page"] { border-color: var(--academic-blue); background: var(--academic-blue); color: #fff; }
+.search-pagination a:hover { background: #edf2f8; }
+@media (max-width: 760px) {
+  .site-page .search-content { width: calc(100% - 36px); padding-block: 22px 40px; font-family: var(--site-mobile-body-font); }
+  .search-breadcrumb { margin-bottom: 20px; }
+  .search-heading h1 { font-family: var(--site-mobile-heading-font); font-size: var(--site-mobile-section-title-size); }
+  .search-heading > p { font-size: 13px; }
+  .search-result { padding-block: 16px; }
+  .search-result h2 { font-family: var(--site-mobile-body-font); font-size: 16px; }
+  .search-result-snippet { font-size: 13px; line-height: 1.75; }
+  .site-search-form--page button { padding-inline: 12px; }
+}

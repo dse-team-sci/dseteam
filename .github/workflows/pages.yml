@@ -1,0 +1,71 @@
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      pages-enabled: ${{ steps.repository.outputs.pages-enabled }}
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Read repository Pages status
+        id: repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          enabled=$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages)
+          echo "pages-enabled=$enabled" >> "$GITHUB_OUTPUT"
+          name=${GITHUB_REPOSITORY#*/}
+          base_path="/$name"
+          if [ "${name,,}" = "${GITHUB_REPOSITORY_OWNER,,}.github.io" ]; then base_path=""; fi
+          echo "base-path=$base_path" >> "$GITHUB_OUTPUT"
+      - uses: actions/configure-pages@v5
+        id: pages
+        if: steps.repository.outputs.pages-enabled == 'true'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build static site
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
+          DEFAULT_BASE_PATH: ${{ steps.repository.outputs.base-path }}
+        run: |
+          if [ -n "$PAGES_ORIGIN" ]; then
+            NEXT_PUBLIC_BASE_PATH="$PAGES_BASE_PATH" SITE_ORIGIN="$PAGES_ORIGIN" npm run build
+          else
+            NEXT_PUBLIC_BASE_PATH="$DEFAULT_BASE_PATH" SITE_ORIGIN="https://${GITHUB_REPOSITORY_OWNER,,}.github.io" npm run build
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.pages-enabled == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

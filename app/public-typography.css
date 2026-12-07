@@ -1,0 +1,259 @@
+/* 前台与内容预览共用文字角色；外观设置继续控制字体、字号和行距。 */
+:is(.site-page, .editor-live-site) {
+  container-name: public-typography;
+  container-type: inline-size;
+  --type-display-font: var(--site-heading-font, "Songti SC", "Noto Serif CJK SC", "SimSun", serif);
+  --type-body-font: var(--site-body-font, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif);
+  --type-title-size: calc(var(--site-section-title-size, 36px) * 8 / 9);
+  --type-section-size: calc(var(--site-section-title-size, 36px) * 7 / 9);
+  --type-card-size: calc(var(--site-section-title-size, 36px) * 2 / 3);
+  --type-topic-size: calc(var(--site-body-size, 16px) + 4px);
+  --type-intro-size: calc(var(--site-body-size, 16px) + 1px);
+  --type-body-size: var(--site-body-size, 16px);
+  --type-body-leading: var(--site-line-height, 1.85);
+  --type-intro-leading: calc(var(--site-line-height, 1.85) + .05);
+  --type-compact-leading: calc(var(--site-line-height, 1.85) - .05);
+  --type-member-size: var(--site-member-text-size, 14px);
+  --type-member-name-size: 22px;
+  --type-direction-size: var(--site-direction-text-size, 16px);
+  --type-module-size: var(--site-module-text-size, 15px);
+  --type-aux-size: 13px;
+  --type-paper-size: calc(var(--site-body-size, 16px) + 2px);
+  --type-paper-narrow-size: calc(var(--site-body-size, 16px) + 1px);
+  --type-paper-copy-size: calc(var(--site-body-size, 16px) - 1px);
+}
+
+:is(.site-page, .editor-live-site) :is(.home-overview-inner, .people-overview-inner, .education-inner, .contact-page-inner, .search-content, .custom-section, .editor-live-custom) {
+  color: #303840;
+  font: 400 var(--type-body-size)/var(--type-body-leading) var(--type-body-font);
+}
+
+/* 页面主标题与栏目标题使用不同字体，首页双栏标题属于栏目层级。 */
+:is(.site-page, .editor-live-site) :is(.people-overview-heading, .education-heading, .contact-page-heading, .search-heading) {
+  margin-bottom: 28px;
+}
+:is(.site-page, .editor-live-site) :is(.people-overview-inner, .education-inner, .contact-page-inner, .search-content) :is(.people-overview-heading, .education-heading, .contact-page-heading, .search-heading) h1,
+:is(.site-page, .editor-live-site) .custom-section .section-heading h1,
+.editor-live-site .editor-live-custom .editor-live-section-head h2 {
+  color: #234f83;
+  font: 700 var(--type-title-size)/1.4 var(--type-display-font);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+:is(.site-page, .editor-live-site) .home-overview-inner .home-column-heading :is(h1, h2),
+:is(.site-page, .editor-live-site) .home-surface .home-contact-inner > h2,
+:is(.site-page, .editor-live-site) .education-inner .education-section-heading h2,
+:is(.site-page, .editor-live-site) .custom-section .subsections-heading h2,
+.editor-live-site .editor-live-custom .subsections-heading h2 {
+  color: #234f83;
+  font: 700 var(--type-section-size)/1.45 var(--type-body-font);
+}
+:is(.site-page, .editor-live-site) :is(.home-column-heading, .education-section-heading, .research-card-heading) {
+  margin-bottom: 12px;
+}
+
+/* 卡片、姓名与各类条目保持独立的阅读密度。 */
+:is(.site-page, .editor-live-site) .people-overview-inner .research-card-heading h2,
+:is(.site-page, .editor-live-site) .education-inner .research-card-heading h2 {
+  margin-bottom: 12px;
+  color: #263b50;
+  font: 700 var(--type-card-size)/1.5 var(--type-body-font);
+  overflow-wrap: anywhere;
+}
+:is(.site-page, .editor-live-site) .education-inner .detail-topic h3,
+:is(.site-page, .editor-live-site) .education-inner .detail-news-line :is(h2, h3),
+:is(.site-page, .editor-live-site) .education-inner .education-gallery-item:not(.research-paper-card) h3,
+:is(.site-page, .editor-live-site) .search-content :is(.search-result, .search-empty) h2,
+:is(.site-page, .editor-live-site) .custom-section .subsection-copy h3,
+:is(.site-page, .editor-live-site) .custom-section .photo-mosaic-caption h3,
+.editor-live-site .editor-live-custom :is(.subsection-copy, .photo-mosaic-caption) h3 {
+  margin-bottom: 12px;
+  color: #263b50;
+  font: 600 var(--type-topic-size)/1.5 var(--type-body-font);
+  overflow-wrap: anywhere;
+}
+:is(.site-page, .editor-live-site) .people-overview-inner .team-profile h2 {
+  color: #263b50;
+  font: 600 var(--type-member-name-size)/1.5 var(--type-body-font);
+}
+:is(.site-page, .editor-live-site) .team-profile {
+  font: 400 var(--type-member-size)/var(--type-compact-leading) var(--type-body-font);
+}
+:is(.site-page, .editor-live-site) .research-card-copy {
+  font: 400 var(--type-direction-size)/var(--type-body-leading) var(--type-body-font);
+}
+:is(.site-page, .editor-live-site) .archive-overview .research-card-copy,
+:is(.site-page, .editor-live-site) :is(.detail-table, .detail-news-summary, .search-result-snippet) {
+  color: #303840;
+  font: 400 var(--type-module-size)/var(--type-compact-leading) var(--type-body-font);
+}
+:is(.site-page, .editor-live-site) .detail-table th { font-weight: 600; }
+:is(.site-page, .editor-live-site) .home-overview-inner .home-news-item {
+  font: 400 var(--type-module-size)/var(--type-compact-leading) var(--type-body-font);
+}
+:is(.site-page, .editor-live-site) .education-inner .student-awards-column-heading h2 {
+  color: #263b50;
+  font: 600 var(--type-topic-size)/1.5 var(--type-body-font);
+}
+:is(.site-page, .editor-live-site) .student-award-entry {
+  font: 400 var(--type-member-size)/var(--type-compact-leading) var(--type-body-font);
+}
+
+/* 长篇正文与介绍留出适度行距；不改动 Markdown 加粗和数学字体。 */
+:is(.site-page, .editor-live-site) .home-overview-inner .home-introduction-body {
+  color: #303840;
+  font: 400 var(--type-body-size)/var(--type-body-leading) var(--type-body-font);
+}
+:is(.site-page, .editor-live-site) :is(.people-overview-heading, .education-heading) > .markdown-content,
+:is(.site-page, .editor-live-site) .contact-page .contact-intro,
+:is(.site-page, .editor-live-site) .content-detail-page > .education-inner > .detail-body > .detail-introduction,
+:is(.site-page, .editor-live-site) .custom-section .section-intro-markdown,
+.editor-live-site .editor-live-custom .editor-live-section-head > .markdown-content {
+  color: #303840;
+  font: 400 var(--type-intro-size)/var(--type-intro-leading) var(--type-body-font);
+}
+:is(.site-page, .editor-live-site) :is(.home-introduction-body, .education-inner .markdown-content, .people-overview-inner .markdown-content, .contact-page .contact-copy, .custom-section-body) > p {
+  margin-block: 0 16px;
+}
+:is(.site-page, .editor-live-site) :is(.home-introduction-body, .education-inner .markdown-content, .people-overview-inner .markdown-content, .contact-page .contact-copy, .custom-section-body) > p:last-child {
+  margin-bottom: 0;
+}
+:is(.site-page, .editor-live-site) :is(.education-inner, .people-overview-inner, .custom-section) .markdown-content :is(h3, h4, h5, h6),
+.editor-live-site .editor-live-custom .markdown-content :is(h3, h4, h5, h6) {
+  margin-block: 24px 12px;
+  color: #263b50;
+  font: 600 var(--type-topic-size)/1.5 var(--type-body-font);
+}
+:is(.site-page, .editor-live-site) :is(.education-inner, .people-overview-inner, .custom-section) .markdown-content :is(h3, h4, h5, h6):first-child {
+  margin-top: 0;
+}
+
+/* 长段落两端对齐，末行自然起排；仅选择正文段落，保留名单与图注的排法。 */
+:is(.site-page, .editor-live-site) :is(.home-introduction-body, .research-card-summary, .research-paper-contribution, .custom-section-body, .section-intro-markdown) > p,
+:is(.site-page, .editor-live-site) :is(.people-overview-heading, .education-heading, .education-overview) > .markdown-content > p,
+:is(.site-page, .editor-live-site) .content-detail-page > .education-inner > .detail-body > .markdown-content:not(.detail-note):not(.detail-section-intro):not(.awards-description) > p,
+:is(.site-page, .editor-live-site) .research-detail-content :is(.research-intro-copy, .detail-topic) > .markdown-content:not(.detail-note):not(.detail-equation) > p,
+.editor-live-site .editor-live-custom .editor-live-section-head > .markdown-content > p {
+  text-align: justify;
+  text-align-last: start;
+  text-justify: inter-ideograph;
+}
+
+/* 仅长篇正文首行缩进两个汉字；列表、配图、公式和卡片说明保持原有对齐。 */
+:is(.site-page, .editor-live-site) :is(.home-introduction-body, .news-article-body) > p:not(:has(img, .markdown-math-display)),
+:is(.site-page, .editor-live-site) .research-detail-content .research-intro-copy > .markdown-content:not(.detail-note):not(.detail-equation) > p:not(:has(img, .markdown-math-display)) {
+  text-indent: 2em;
+}
+
+/* Markdown 中的栏目标题与现有教学分类条保持同一层级。 */
+:is(.site-page, .editor-live-site) :is(.education-inner, .people-overview-inner, .custom-section) .markdown-content :is(h1, h2),
+.editor-live-site .editor-live-custom .markdown-content :is(h1, h2) {
+  margin-block: 28px 12px;
+  color: #234f83;
+  font: 700 var(--type-section-size)/1.45 var(--type-body-font);
+}
+:is(.site-page, .editor-live-site) :is(.education-inner, .people-overview-inner, .custom-section) .markdown-content :is(h1, h2):first-child { margin-top: 0; }
+:is(.site-page, .editor-live-site) :is(#subsection-education-courses, #subsection-education-graduate-destinations, #subsection-education-student-awards) > .markdown-content > h4 {
+  font: 600 var(--type-topic-size)/1.5 var(--type-body-font);
+  margin-bottom: 12px;
+}
+
+/* 辅助文字与图片说明；标题链接继续使用网站深蓝。 */
+:is(.site-page, .editor-live-site) :is(.education-breadcrumb, .search-breadcrumb, .detail-news-meta, .detail-news-line time, .home-news-item time, .team-profile-role, .team-profile-actions, .research-card-more, .education-more, .detail-news-read, .education-back, .detail-related-links, .search-heading > p, .search-summary, .search-result-section, .search-empty p, .journal-cover-name, .detail-news-figure figcaption, .awards-image-caption) {
+  color: #64707c;
+  font-family: var(--type-body-font);
+  font-size: var(--type-aux-size);
+  line-height: 1.65;
+}
+:is(.site-page, .editor-live-site) :is(.education-gallery-item:not(.research-paper-card), .photo-mosaic-caption) .markdown-content {
+  color: #64707c;
+  font-size: var(--type-aux-size);
+  line-height: 1.65;
+}
+:is(.site-page, .editor-live-site) :is(.research-card-heading, .detail-news-line, .search-result h2, .team-profile h2) a {
+  color: #234f83;
+}
+:is(.site-page, .editor-live-site) .home-overview-inner .home-news-caption {
+  font-family: var(--type-body-font);
+  font-size: var(--type-body-size);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* 预览页眉沿用前台品牌标题；窄屏规则与内容字号分开切换。 */
+.editor-live-site .editor-live-site-header .brand-copy > strong {
+  font-family: var(--site-body-font);
+  font-size: clamp(calc(var(--site-section-title-size) * 5 / 6), 2.6cqi, var(--site-section-title-size));
+  font-weight: 700;
+  line-height: 1.45;
+}
+.editor-live-site .editor-live-site-header .brand-copy > small {
+  margin-top: 6px;
+  font-family: var(--site-body-font);
+  font-size: 13px;
+  letter-spacing: .04em;
+  color: #64707c;
+}
+.site-page .brand-copy > strong strong,
+.editor-live-site .editor-live-site-header .brand-copy > strong strong { font: inherit; }
+.site-page .responsive-site-header,
+.editor-live-site .editor-live-site-header { line-height: 1.75; }
+:is(.site-page, .editor-live-site) .site-footer { font-size: 15px; line-height: 1.75; }
+
+:is(.site-page, .editor-live-site) .home-contact-inner {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* 标题列随字号扩展，保留窄屏联系栏的单列排法。 */
+@container public-typography (width > 760px) {
+  :is(.site-page, .editor-live-site) .home-contact-inner { grid-template-columns: fit-content(35%) minmax(0, 1fr); }
+}
+
+@container public-typography (max-width: 1024px) {
+  .editor-live-site .editor-live-site-header .brand-copy > strong {
+    font-family: var(--site-mobile-body-font);
+    font-size: clamp(14px, calc(5cqi - 2px), 18px);
+    font-weight: 700;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    max-height: 2.6em;
+  }
+  .editor-live-site .editor-live-site-header .brand-copy > small {
+    font-family: var(--site-mobile-body-font);
+  }
+}
+
+@container public-typography (max-width: 760px) {
+  :is(.site-page, .editor-live-site) :is(.home-overview-inner, .home-contact-inner, .people-overview-inner, .education-inner, .contact-page-inner, .search-content, .custom-section, .editor-live-custom) {
+    --type-display-font: var(--site-mobile-heading-font, "Songti SC", "Noto Serif CJK SC", "SimSun", serif);
+    --type-body-font: var(--site-mobile-body-font, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif);
+    --type-title-size: calc(var(--site-mobile-section-title-size, 28px) * 13 / 14);
+    --type-section-size: calc(var(--site-mobile-section-title-size, 28px) * 6 / 7);
+    --type-card-size: calc(var(--site-mobile-section-title-size, 28px) * 5 / 7);
+    --type-topic-size: calc(var(--site-mobile-body-size, 15px) + 3px);
+    --type-intro-size: calc(var(--site-mobile-body-size, 15px) + 1px);
+    --type-body-size: var(--site-mobile-body-size, 15px);
+    --type-body-leading: var(--site-mobile-line-height, 1.85);
+    --type-intro-leading: calc(var(--site-mobile-line-height, 1.85) + .05);
+    --type-compact-leading: calc(var(--site-mobile-line-height, 1.85) - .05);
+    --type-member-size: var(--site-mobile-member-text-size, 14px);
+    --type-member-name-size: 20px;
+    --type-direction-size: var(--site-mobile-direction-text-size, 15px);
+    --type-module-size: var(--site-mobile-module-text-size, 14px);
+    --type-aux-size: 12px;
+    --type-paper-size: calc(var(--site-mobile-body-size, 15px) + 2px);
+    --type-paper-narrow-size: calc(var(--site-mobile-body-size, 15px) + 2px);
+    --type-paper-copy-size: var(--site-mobile-body-size, 15px);
+  }
+  :is(.site-page, .editor-live-site) :is(.people-overview-heading, .education-heading, .contact-page-heading, .search-heading) {
+    margin-bottom: 24px;
+  }
+  :is(.site-page, .editor-live-site) .home-contact-inner { font-size: 14px; line-height: 1.65; }
+  .site-page .responsive-site-header,
+  .editor-live-site .editor-live-site-header { line-height: 1.65; }
+  :is(.site-page, .editor-live-site) .site-footer { font-size: 14px; line-height: 1.65; }
+}

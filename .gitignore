@@ -1,0 +1,9 @@
+/node_modules/
+/.next/
+/out/
+/.online-import-*/
+/.online-import.lock
+*.tsbuildinfo
+*.log
+*.zip
+.DS_Store

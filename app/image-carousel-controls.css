@@ -1,0 +1,21 @@
+.award-image-close, .award-image-original { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 8px 12px; border: 1px solid #cbd3dd; border-radius: 3px; background: #fff; color: #234f83; font: inherit; font-size: 13px; line-height: 1.4; text-decoration: none; cursor: pointer; }
+.award-image-trigger:focus-visible, .award-image-close:focus-visible, .award-image-original:focus-visible { outline: 2px solid #234f83; outline-offset: 3px; }
+.award-image-trigger { position: relative; width: 100%; min-height: 44px; min-width: 44px; border-radius: 0; font: inherit; cursor: zoom-in; }
+.award-image-dialog { width: min(1200px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 1px solid #cbd3dd; border-radius: 4px; background: #f7f9fc; color: #303840; box-shadow: 0 16px 56px rgb(0 0 0 / 24%); }
+.award-image-dialog::backdrop { background: rgb(11 20 32 / 74%); }
+.award-image-dialog-content { display: flex; flex-direction: column; max-height: calc(100dvh - 34px); padding: 12px; }
+.award-image-dialog-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.award-image-dialog-toolbar p { margin: 0; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+.award-image-close { flex-shrink: 0; }
+.award-image-full { display: block; width: 100%; min-height: 0; height: auto; max-height: min(76dvh, 980px); object-fit: contain; background: #fff; }
+.award-image-original { align-self: flex-end; flex-shrink: 0; margin-top: 8px; }
+@media (hover: hover) and (pointer: fine) {
+  .award-image-close:hover, .award-image-original:hover { background: #eaf0f7; }
+  .award-image-trigger:hover { border-color: #839bb7; }
+}
+@media (max-width: 480px) {
+  .award-image-dialog { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+  .award-image-dialog-content { padding: 8px; max-height: calc(100dvh - 18px); }
+  .award-image-dialog-toolbar { gap: 8px; }
+  .award-image-dialog-toolbar p { font-size: 13px; }
+}

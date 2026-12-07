@@ -1,0 +1,2308 @@
+{
+  "revision": "",
+  "siteName": "数据驱动的科学工程建模与计算团队",
+  "institution": "",
+  "contact": {
+    "markdownFile": "pages/contact/body.md"
+  },
+  "contactDetails": {
+    "person": "",
+    "role": "",
+    "email": "",
+    "phone": "",
+    "address": "",
+    "extra": ""
+  },
+  "hero": {
+    "eyebrow": "",
+    "title": "数据驱动的科学工程\n建模与计算",
+    "subtitle": "以数学与数据研究复杂系统",
+    "detail": {
+      "markdownFile": "pages/home/introduction.md"
+    },
+    "background": "/campus-hero-user.png",
+    "backgroundVisibility": 0.74,
+    "featureLabel": "",
+    "featureTitle": "团队成果与活动",
+    "featureText": "",
+    "featureImage": "",
+    "featureTargetSlug": "updates",
+    "featureArticleId": ""
+  },
+  "sectionTitles": {
+    "team": "团队成员",
+    "research": "研究方向",
+    "outcomes": "研究成果",
+    "news": "团队动态",
+    "other": "其他",
+    "contact": "联系我们"
+  },
+  "sectionIntros": {
+    "team": "",
+    "research": "",
+    "outcomes": "",
+    "news": "",
+    "other": "",
+    "contact": {
+      "markdownFile": "pages/contact/introduction.md"
+    }
+  },
+  "pageText": {
+    "researchNote": "",
+    "focusTitle": "研究内容",
+    "focusIntro": "",
+    "papersTitle": "代表性研究成果",
+    "papersIntro": "",
+    "relatedTitle": "其他研究方向",
+    "galleryTitle": "图片资料",
+    "galleryIntro": "",
+    "tableTitle": "条目列表",
+    "tableIntro": "",
+    "moreTitle": "更多栏目"
+  },
+  "backgrounds": {
+    "team": "/campus-arch.jpeg",
+    "outcomes": "/campus-sky.png",
+    "news": "",
+    "other": ""
+  },
+  "backgroundVisibility": {
+    "team": 0.2,
+    "outcomes": 0.24,
+    "news": 0.18,
+    "other": 0.18
+  },
+  "appearance": {
+    "bodyFont": "sans",
+    "headingFont": "serif",
+    "bodySize": 16,
+    "lineHeight": 1.85,
+    "heroTitleSize": 53,
+    "sectionTitleSize": 36,
+    "memberTextSize": 14,
+    "directionTextSize": 16,
+    "moduleTextSize": 15,
+    "memberPhotoHeight": 225,
+    "directionImageHeight": 220,
+    "outcomeImageHeight": 205,
+    "newsImageHeight": 230,
+    "heroNewsImageHeight": 225,
+    "detailImageHeight": 360,
+    "topicImageHeight": 150,
+    "paperImageHeight": 320,
+    "galleryImageHeight": 240,
+    "imageFit": "cover"
+  },
+  "appearanceMobile": {
+    "bodyFont": "sans",
+    "headingFont": "serif",
+    "bodySize": 15,
+    "lineHeight": 1.85,
+    "heroTitleSize": 44,
+    "sectionTitleSize": 28,
+    "memberTextSize": 14,
+    "directionTextSize": 15,
+    "moduleTextSize": 14,
+    "memberPhotoHeight": 280,
+    "directionImageHeight": 205,
+    "outcomeImageHeight": 195,
+    "newsImageHeight": 200,
+    "heroNewsImageHeight": 190,
+    "detailImageHeight": 245,
+    "topicImageHeight": 185,
+    "paperImageHeight": 260,
+    "galleryImageHeight": 215,
+    "imageFit": "cover"
+  },
+  "members": [
+    {
+      "name": "冯进钤",
+      "role": "教授、博士、硕士生导师",
+      "focus": {
+        "markdownFile": "team/members/01-focus.md"
+      },
+      "url": "https://math.xpu.edu.cn/info/1191/4379.htm",
+      "photo": "/assets/uploads/6799e1a8-bd3c-4577-afb5-1270f859ac28.jpg"
+    },
+    {
+      "name": "苏进",
+      "role": "副教授、博士、硕士生导师",
+      "focus": {
+        "markdownFile": "team/members/02-focus.md"
+      },
+      "url": "https://math.xpu.edu.cn/info/1197/4408.htm",
+      "photo": "/migrated-media/19ffb937-87fd-430c-bc3d-da90b1abcdc6.jpg"
+    },
+    {
+      "name": "韩有攀",
+      "role": "副教授、博士、硕士生导师",
+      "focus": {
+        "markdownFile": "team/members/03-focus.md"
+      },
+      "url": "https://math.xpu.edu.cn/info/1222/4729.htm",
+      "photo": "/assets/uploads/3c9a5699-fce1-4a46-b9b6-a24f1271567d.jpg"
+    },
+    {
+      "name": "王慧敏",
+      "role": "工程师、博士、硕士生导师",
+      "focus": {
+        "markdownFile": "team/members/04-focus.md"
+      },
+      "url": "https://math.xpu.edu.cn/info/1209/5144.htm",
+      "photo": "/members/wang.jpg"
+    },
+    {
+      "name": "郭琴",
+      "role": "讲师、博士、硕士生导师",
+      "focus": {
+        "markdownFile": "team/members/05-focus.md"
+      },
+      "url": "https://math.xpu.edu.cn/info/1203/4496.htm",
+      "photo": "/assets/uploads/7a4b96e7-f275-4448-a0c3-a550f35734f1.jpg"
+    }
+  ],
+  "directions": [
+    {
+      "slug": "ai-pde",
+      "title": "人工智能融合的微分方程数值方法",
+      "english": "AI + NUMERICAL PDE",
+      "image": "/research-fluid.png",
+      "equation": "",
+      "summary": {
+        "markdownFile": "research/ai-pde/summary.md"
+      },
+      "topics": [
+        {
+          "title": "守恒律约束学习与参数辨识",
+          "detail": {
+            "markdownFile": "research/ai-pde/topics/01-detail.md"
+          },
+          "image": ""
+        },
+        {
+          "title": "时空交互网络与方程求解",
+          "detail": {
+            "markdownFile": "research/ai-pde/topics/02-detail.md"
+          },
+          "image": ""
+        },
+        {
+          "title": "概率密度求解与不确定性量化",
+          "detail": {
+            "markdownFile": "research/ai-pde/topics/03-detail.md"
+          },
+          "image": ""
+        }
+      ],
+      "papers": [
+        {
+          "title": "Solution of the Hirota equation using a physics-informed neural network method with embedded conservation laws",
+          "description": {
+            "markdownFile": "research/ai-pde/papers/01-description.md"
+          },
+          "image": "/assets/uploads/15134777-2db6-4b6e-b51b-50b5064ec9f7.png",
+          "url": "https://link.springer.com/article/10.1007/s11071-023-08557-w"
+        },
+        {
+          "title": "PhyICNet: Physics-informed interactive learning convolutional recurrent network for spatiotemporal dynamics",
+          "description": {
+            "markdownFile": "research/ai-pde/papers/02-description.md"
+          },
+          "image": "/assets/uploads/9046255e-feda-44ee-a118-d33ecf7ed471.png",
+          "url": "https://www.aimspress.com/article/doi/10.3934/era.2024310"
+        },
+        {
+          "title": "Adaptive normalizing flows for solving Fokker-Planck equation",
+          "description": {
+            "markdownFile": "research/ai-pde/papers/03-description.md"
+          },
+          "image": "/assets/uploads/2bcdb36d-a346-43a6-b7bd-4b7e32eece2f.png",
+          "url": "https://pubs.aip.org/cha/article/35/8/083116/3358118/Adaptive-normalizing-flows-for-solving-Fokker"
+        },
+        {
+          "title": "Multi-fidelity Monte Carlo Method for the Parameters Uncertainty Quantization of Numerical Solutions of Advection-diffusion-reaction Equation",
+          "description": {
+            "markdownFile": "research/ai-pde/papers/04-description.md"
+          },
+          "image": "/assets/uploads/45a1d16a-c637-42aa-94a7-189be7ac4ace.png",
+          "url": "https://applmath.cjoe.ac.cn/jweb_yysxxb/EN/10.20142/j.cnki.amas.202401077"
+        }
+      ],
+      "subsections": []
+    },
+    {
+      "slug": "complex-systems",
+      "title": "数据驱动的复杂系统可计算建模与仿真",
+      "english": "COMPLEX SYSTEMS",
+      "image": "/research-lorenz.png",
+      "equation": "",
+      "summary": {
+        "markdownFile": "research/complex-systems/summary.md"
+      },
+      "topics": [
+        {
+          "title": "动力学方程发现与算子近似",
+          "detail": {
+            "markdownFile": "research/complex-systems/topics/01-detail.md"
+          },
+          "image": ""
+        },
+        {
+          "title": "非光滑振动系统的概率响应",
+          "detail": {
+            "markdownFile": "research/complex-systems/topics/02-detail.md"
+          },
+          "image": ""
+        },
+        {
+          "title": "黏弹性流动与工业传热仿真",
+          "detail": {
+            "markdownFile": "research/complex-systems/topics/03-detail.md"
+          },
+          "image": ""
+        }
+      ],
+      "papers": [
+        {
+          "title": "Fourier kernel-based data driven approximation of the Koopman operator",
+          "description": {
+            "markdownFile": "research/complex-systems/papers/01-description.md"
+          },
+          "image": "/assets/uploads/cb2ac3af-8daa-406e-bccf-238b39adbbcb.png",
+          "url": "https://link.springer.com/article/10.1007/s11071-025-11464-x"
+        },
+        {
+          "title": "System identification based on sparse approximation of Koopman operator",
+          "description": {
+            "markdownFile": "research/complex-systems/papers/02-description.md"
+          },
+          "image": "/assets/uploads/c681108f-e672-4537-8adc-ce12c199fc0e.png",
+          "url": "https://link.springer.com/article/10.1140/epjs/s11734-024-01264-6"
+        },
+        {
+          "title": "A data-driven method for probabilistic response of vibro-impact system with bilateral barriers",
+          "description": {
+            "markdownFile": "research/complex-systems/papers/03-description.md"
+          },
+          "image": "/assets/uploads/4f39e9f8-e010-44ca-b484-c58ac1ff372e.png",
+          "url": "https://link.springer.com/article/10.1007/s11071-022-08047-5"
+        },
+        {
+          "title": "Fully resolved simulations of viscoelastic suspensions by an efficient immersed boundary-lattice Boltzmann method",
+          "description": {
+            "markdownFile": "research/complex-systems/papers/04-description.md"
+          },
+          "image": "/assets/uploads/72c4ea52-0bf4-4a24-8fcd-4e0e45fe769f.png",
+          "url": "https://www.sciencedirect.com/science/article/pii/S1674200122001134"
+        },
+        {
+          "title": "Mathematical modeling and simulation analysis of different structured cored wire feeding spheroidization by finite volume method",
+          "description": {
+            "markdownFile": "research/complex-systems/papers/05-description.md"
+          },
+          "image": "/assets/uploads/b2f1f85f-e921-4eb0-bbf6-7e9febd1c57e.png",
+          "url": "https://doi.org/10.3934/era.2023202"
+        }
+      ],
+      "subsections": []
+    },
+    {
+      "slug": "dynamical-data-science",
+      "title": "动力系统驱动的数据科学",
+      "english": "DYNAMICAL DATA SCIENCE",
+      "image": "/research-flow-matching.png",
+      "equation": "",
+      "summary": {
+        "markdownFile": "research/dynamical-data-science/summary.md"
+      },
+      "topics": [
+        {
+          "title": "动力学启发的混沌状态预测",
+          "detail": {
+            "markdownFile": "research/dynamical-data-science/topics/01-detail.md"
+          },
+          "image": ""
+        },
+        {
+          "title": "连续流匹配与概率结构学习",
+          "detail": {
+            "markdownFile": "research/dynamical-data-science/topics/02-detail.md"
+          },
+          "image": ""
+        },
+        {
+          "title": "长记忆序列与统计变点检验",
+          "detail": {
+            "markdownFile": "research/dynamical-data-science/topics/03-detail.md"
+          },
+          "image": ""
+        }
+      ],
+      "papers": [
+        {
+          "title": "Nonlinear stochastic coupling-enhanced reservoir computing for state prediction of chaotic systems",
+          "description": {
+            "markdownFile": "research/dynamical-data-science/papers/01-description.md"
+          },
+          "image": "/assets/uploads/8915650f-6e72-4a4a-aca8-24c298096c54.png",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S0960077926007575"
+        },
+        {
+          "title": "Continuous flow matching framework for scalable density estimation in stochastic dynamical systems",
+          "description": {
+            "markdownFile": "research/dynamical-data-science/papers/02-description.md"
+          },
+          "image": "/assets/uploads/3b1cd14d-d4ac-458f-b40f-6cb6279b8818.png",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0888327026003262"
+        },
+        {
+          "title": "Sieve bootstrap test for multiple change points in the mean of long memory sequence",
+          "description": {
+            "markdownFile": "research/dynamical-data-science/papers/03-description.md"
+          },
+          "image": "/assets/uploads/6078ce92-c55c-4b07-9c9a-65f15cc70729.png",
+          "url": "https://doi.org/10.3934/math.2022570"
+        }
+      ],
+      "subsections": []
+    },
+    {
+      "slug": "textile-simulation",
+      "title": "纺织材料性能模拟计算",
+      "english": "TEXTILE SIMULATION",
+      "image": "/research-textile-compute.png",
+      "equation": "",
+      "summary": {
+        "markdownFile": "research/textile-simulation/summary.md"
+      },
+      "topics": [
+        {
+          "title": "混纺纱多指标性能评价",
+          "detail": {
+            "markdownFile": "research/textile-simulation/topics/01-detail.md"
+          },
+          "image": ""
+        },
+        {
+          "title": "不确定信息融合与质量分级",
+          "detail": {
+            "markdownFile": "research/textile-simulation/topics/02-detail.md"
+          },
+          "image": ""
+        },
+        {
+          "title": "批次变化下的动态评价",
+          "detail": {
+            "markdownFile": "research/textile-simulation/topics/03-detail.md"
+          },
+          "image": ""
+        }
+      ],
+      "papers": [
+        {
+          "title": "Multi-Component Blended Yarn Assessment: A Hybrid FAHP-ND-FTOPSIS Integrating Fuzzy AHP and Nonlinear Dynamic Fuzzy TOPSIS",
+          "description": {
+            "markdownFile": "research/textile-simulation/papers/01-description.md"
+          },
+          "image": "/assets/uploads/18e82dec-c8e1-4a6b-b0c2-386e59b99a23.png",
+          "url": "https://link.springer.com/article/10.1007/s40815-026-02255-6"
+        }
+      ],
+      "subsections": []
+    }
+  ],
+  "archives": [
+    {
+      "slug": "publications",
+      "group": "研究成果",
+      "homeAnchor": "outcomes",
+      "title": "论文与著作",
+      "english": "PUBLICATIONS",
+      "description": {
+        "markdownFile": "outcomes/publications/description.md"
+      },
+      "imageLabels": [
+        "论文封面",
+        "方法示意图",
+        "结果图"
+      ],
+      "columns": [
+        "年份",
+        "题目",
+        "作者",
+        "期刊 / 出版信息",
+        "链接"
+      ],
+      "summary": {
+        "markdownFile": "outcomes/publications/summary.md"
+      },
+      "cover": "/assets/uploads/a0e0265e-9270-4bf8-ad10-609165c4a552.png",
+      "gallery": [
+        {
+          "label": "论文封面",
+          "image": "",
+          "caption": "",
+          "layout": {
+            "x": 1.7,
+            "y": 1.7,
+            "w": 31.066666666666666,
+            "h": 47.45
+          }
+        },
+        {
+          "label": "方法示意图",
+          "image": "",
+          "caption": "",
+          "layout": {
+            "x": 34.46666666666667,
+            "y": 1.7,
+            "w": 31.066666666666666,
+            "h": 47.45
+          }
+        },
+        {
+          "label": "结果图",
+          "image": "",
+          "caption": "",
+          "layout": {
+            "x": 67.23333333333333,
+            "y": 1.7,
+            "w": 31.066666666666666,
+            "h": 47.45
+          }
+        },
+        {
+          "label": "新图片",
+          "image": "",
+          "caption": "",
+          "layout": {
+            "x": 34.25195580313419,
+            "y": 50.234454238763746,
+            "w": 31.066666666666666,
+            "h": 47.45
+          }
+        }
+      ],
+      "rows": [
+        [
+          "2018",
+          "典型碰撞振动系统的非线性动力学",
+          "冯进钤",
+          "科学出版社（专著）",
+          ""
+        ],
+        [
+          "2026",
+          "Nonlinear stochastic coupling-enhanced reservoir computing for state prediction of chaotic systems",
+          "Li S, Feng J*, Su J, et al.",
+          "Chaos, Solitons & Fractals",
+          "https://www.sciencedirect.com/science/article/abs/pii/S0960077926007575"
+        ],
+        [
+          "2026",
+          "Multi-Component Blended Yarn Assessment: A Hybrid FAHP-ND-FTOPSIS Integrating Fuzzy AHP and Nonlinear Dynamic Fuzzy TOPSIS",
+          "Zhu W, Su J*, Li S, et al.",
+          "International Journal of Fuzzy Systems",
+          "https://link.springer.com/article/10.1007/s40815-026-02255-6"
+        ],
+        [
+          "2026",
+          "Continuous flow matching framework for scalable density estimation in stochastic dynamical systems",
+          "Guo Q, Yang J, Sun Z, Feng J, Su J.",
+          "Mechanical Systems and Signal Processing",
+          "https://www.sciencedirect.com/science/article/pii/S0888327026003262"
+        ],
+        [
+          "2025",
+          "Adaptive normalizing flows for solving Fokker-Planck equation",
+          "Xu W, Feng J*, Su J, Guo Q, Han Y.",
+          "Chaos",
+          "https://pubs.aip.org/cha/article/35/8/083116/3358118/Adaptive-normalizing-flows-for-solving-Fokker"
+        ],
+        [
+          "2025",
+          "Fourier kernel-based data driven approximation of the Koopman operator",
+          "Liang P, Feng J*, Su J, Guo Q, Han Y.",
+          "Nonlinear Dynamics",
+          "https://link.springer.com/article/10.1007/s11071-025-11464-x"
+        ],
+        [
+          "2025",
+          "System identification based on sparse approximation of Koopman operator",
+          "Lu T, Feng J*, Su J, Han Y, Guo Q.",
+          "The European Physical Journal Special Topics",
+          "https://link.springer.com/article/10.1140/epjs/s11734-024-01264-6"
+        ],
+        [
+          "2025",
+          "A hybrid dynamic mode decomposition algorithm combining random and sparsity promoting and its application to viscoelastic flow around circular cylinder",
+          "Li X, Su J*, Feng J, Lei X, Zhang R.",
+          "Applied Mathematics and Computation",
+          "https://www.sciencedirect.com/science/article/pii/S0096300325002346"
+        ],
+        [
+          "2025",
+          "Multi-fidelity Monte Carlo Method for the Parameters Uncertainty Quantization of Numerical Solutions of Advection-diffusion-reaction Equation",
+          "Du W, Ren J, Li X, Su J*.",
+          "《应用数学学报》",
+          "https://applmath.cjoe.ac.cn/jweb_yysxxb/EN/10.20142/j.cnki.amas.202401077"
+        ],
+        [
+          "2024",
+          "An extreme learning machine model based on adaptive multi-fusion chaotic sparrow search algorithm for regression and classification",
+          "Zhang R, Su J*, Feng J.",
+          "Evolutionary Intelligence",
+          "https://link.springer.com/article/10.1007/s12065-023-00852-0"
+        ],
+        [
+          "2024",
+          "PhyICNet: Physics-informed interactive learning convolutional recurrent network for spatiotemporal dynamics",
+          "Cao R, Su J*, Feng J, Guo Q.",
+          "Electronic Research Archive",
+          "https://www.aimspress.com/article/doi/10.3934/era.2024310"
+        ],
+        [
+          "2024",
+          "Emergent rhythmicity and control in a stochastic trirhythmic system",
+          "Guo Q, Han P, Zhang H, Feng J, Su J.",
+          "Chaos, Solitons & Fractals",
+          "https://www.sciencedirect.com/science/article/abs/pii/S096007792400420X"
+        ],
+        [
+          "2024",
+          "A lightweight model based on you only look once for pomegranate before fruit thinning in complex environment",
+          "Du Y, Han Y*（通讯作者）, et al.",
+          "Engineering Applications of Artificial Intelligence, 137: 109123",
+          "https://doi.org/10.1016/j.engappai.2024.109123"
+        ],
+        [
+          "2023",
+          "Kernel-based learning framework for discovering the governing equations of stochastic jump-diffusion processes directly from data",
+          "Sun W, Feng J*, Su J, et al.",
+          "Physical Review E",
+          "https://doi.org/10.1103/PhysRevE.108.035306"
+        ],
+        [
+          "2023",
+          "A data-driven method for probabilistic response of vibro-impact system with bilateral barriers",
+          "Sun W, Feng J*, Su J, et al.",
+          "Nonlinear Dynamics",
+          "https://link.springer.com/article/10.1007/s11071-022-08047-5"
+        ],
+        [
+          "2023",
+          "Solution of the Hirota equation using a physics-informed neural network method with embedded conservation laws",
+          "Zhang R, Su J*, Feng J.",
+          "Nonlinear Dynamics",
+          "https://link.springer.com/article/10.1007/s11071-023-08557-w"
+        ],
+        [
+          "2023",
+          "Fully resolved simulations of viscoelastic suspensions by an efficient immersed boundary-lattice Boltzmann method",
+          "Qin S, Jiang M, Ma K, Su J, Liu Z.",
+          "Particuology",
+          "https://www.sciencedirect.com/science/article/pii/S1674200122001134"
+        ],
+        [
+          "2023",
+          "Grey model prediction for the interfacial properties of carbon fiber-reinforced bismaleimide resin under thermo-oxidative aging",
+          "Liu T, Xue L, Wu F, Su J, Xu Y, Wang C, et al.",
+          "Textile Research Journal",
+          "https://journals.sagepub.com/doi/10.1177/00405175221138067"
+        ],
+        [
+          "2023",
+          "Mathematical modeling and simulation analysis of different structured cored wire feeding spheroidization by finite volume method",
+          "Wang H, Shi Y, He X, Zhao W.",
+          "Electronic Research Archive",
+          "https://doi.org/10.3934/era.2023202"
+        ],
+        [
+          "2023",
+          "An improved simulation modelling on the heat transfer process of wire-feeding spheroidization in iron melt",
+          "Wang H, Shi Y, Su J.",
+          "Ironmaking & Steelmaking",
+          "https://doi.org/10.1080/03019233.2022.2120755"
+        ],
+        [
+          "2022",
+          "Data driven adaptive Gaussian mixture model for solving Fokker-Planck equation",
+          "Sun W, Feng J*, Su J, et al.",
+          "Chaos",
+          "https://pubs.aip.org/cha/article/32/3/033131/2835792/Data-driven-adaptive-Gaussian-mixture-model-for"
+        ],
+        [
+          "2022",
+          "Sieve bootstrap test for multiple change points in the mean of long memory sequence",
+          "Zhao W, Liu D, Wang H.",
+          "AIMS Mathematics",
+          "https://doi.org/10.3934/math.2022570"
+        ],
+        [
+          "2021",
+          "Numerical simulation of the spheroidization process with cored wire injection in liquid iron using finite volume method",
+          "Wang H, Shi Y, Wang Y, Su J.",
+          "AIP Advances",
+          "https://doi.org/10.1063/5.0039201"
+        ],
+        [
+          "2020",
+          "Multilevel Monte Carlo method for the Brownian configuration field of polymer fluids",
+          "Su J*, Hou C, Ma Y, et al.",
+          "AIP Advances",
+          "https://pubs.aip.org/adv/article/10/9/095013/990182/Multilevel-Monte-Carlo-method-for-the-Brownian"
+        ],
+        [
+          "2020",
+          "Death Behavior of Mean-field Coupled Van der Pol Oscillators Induced by Time-delayed Feedback",
+          "Guo Q, Yang X, Liu J, Xu W.",
+          "International Journal of Bifurcation and Chaos",
+          "https://www.worldscientific.com/doi/abs/10.1142/S0218127420500406"
+        ],
+        [
+          "2019",
+          "Bifurcations in a fractional birhythmic biological system with time delay",
+          "Guo Q, Sun Z, Xu W.",
+          "Communications in Nonlinear Science and Numerical Simulation",
+          "https://www.sciencedirect.com/science/article/abs/pii/S1007570418304015"
+        ],
+        [
+          "2019",
+          "Time-delayed feedback control in the multiple attractors wind-induced vibration energy harvesting system",
+          "Guo Q, Sun Z, Zhang Y, Xu W.",
+          "Complexity",
+          "https://onlinelibrary.wiley.com/doi/10.1155/2019/7973823"
+        ],
+        [
+          "2019",
+          "Delay-induced transitions in the birhythmic biological model under joint noise sources",
+          "Guo Q, Sun Z, Xu W.",
+          "Physica A",
+          "https://www.sciencedirect.com/science/article/abs/pii/S0378437119302808"
+        ],
+        [
+          "2018",
+          "Stochastic bifurcations in a birhythmic biological model with time-delayed feedbacks",
+          "Guo Q, Sun Z, Xu W.",
+          "International Journal of Bifurcation and Chaos",
+          "https://www.worldscientific.com/doi/abs/10.1142/S0218127418500487"
+        ],
+        [
+          "2016",
+          "Numerical simulation of viscoelastic fluid flows using a robust FVM framework on triangular grid",
+          "Zhou W, Ouyang J, Wang X, Su J, Yang B.",
+          "Journal of Non-Newtonian Fluid Mechanics",
+          "https://www.sciencedirect.com/science/article/abs/pii/S037702571630146X"
+        ],
+        [
+          "2016",
+          "The properties of the anti-tumor model with coupling non-Gaussian noise and Gaussian colored noise",
+          "Guo Q, Sun Z, Xu W.",
+          "Physica A",
+          "https://www.sciencedirect.com/science/article/abs/pii/S0378437115011395"
+        ],
+        [
+          "2015",
+          "Continuity of parametric mixed-integer quadratic programs and its application to stability analysis of two-stage quadratic stochastic programs with mixed-integer recourse",
+          "Han Y, Chen Z.",
+          "Optimization, 64(9): 1983–1997",
+          "https://doi.org/10.1080/02331934.2014.891033"
+        ],
+        [
+          "2015",
+          "Quantitative stability of full random two-stage stochastic programs with recourse",
+          "Han Y, Chen Z.",
+          "Optimization Letters, 9(6): 1075–1090",
+          "https://doi.org/10.1007/s11590-014-0827-6"
+        ],
+        [
+          "2015",
+          "Lipschitz continuity of the optimal value function and KKT solution set in indefinite quadratic programs",
+          "Han Y, Chen Z, Zhang F.",
+          "Applied Mathematics-A Journal of Chinese Universities, Series B, 30(1): 102–110",
+          "https://doi.org/10.1007/s11766-015-3124-y"
+        ],
+        [
+          "2013",
+          "Lattice boltzmann method coupled with the Oldroyd-B constitutive model for a viscoelastic fluid",
+          "Su J, Ouyang J, Wang X, Yang B.",
+          "Physical Review E",
+          "https://doi.org/10.1103/PhysRevE.88.053304"
+        ],
+        [
+          "2013",
+          "Lattice boltzmann method for the simulation of viscoelastic fluid flows over a large range of Weissenberg numbers",
+          "Su J, Ouyang J, Wang X, Yang B, Zhou W.",
+          "Journal of Non-Newtonian Fluid Mechanics",
+          "https://www.sciencedirect.com/science/article/pii/S0377025712002558"
+        ],
+        [
+          "2012",
+          "Lattice boltzmann method for an advective transport equation coupled with incompressible flow field",
+          "Su J, Ouyang J, Wang X.",
+          "Acta Physica Sinica",
+          "https://wulixb.iphy.ac.cn/article/doi/10.7498/aps.61.104702"
+        ],
+        [
+          "2011",
+          "Numerical simulation of the effect of shear perturbations on rheology behavior of liquid crystalline polymers",
+          "Su J, Ouyang J, Wang X.",
+          "CIESC Journal",
+          "https://hgxb.cip.com.cn/EN/abstract/abstract5106.shtml"
+        ],
+        [
+          "2011",
+          "Quantitative stability of full random two-stage multi-objective stochastic programs",
+          "Han Y, Chen Z.",
+          "Pacific Journal of Optimization, 7(2): 221–233",
+          ""
+        ],
+        [
+          "2010",
+          "Micro-macro Numerical Simulation of Rod-like Polymeric solutions",
+          "Su J, Ouyang J, Wang X.",
+          "Acta Physica Sinica",
+          "https://wulixb.iphy.ac.cn/article/doi/10.7498/aps.59.3362"
+        ]
+      ],
+      "subsections": [],
+      "newsArticles": []
+    },
+    {
+      "slug": "projects",
+      "group": "研究成果",
+      "homeAnchor": "outcomes",
+      "title": "科研项目",
+      "english": "PROJECTS",
+      "description": {
+        "markdownFile": "outcomes/projects/description.md"
+      },
+      "imageLabels": [
+        "项目主图",
+        "模型结构图",
+        "阶段成果图"
+      ],
+      "columns": [
+        "项目名称",
+        "研究周期",
+        "负责人",
+        "研究方向",
+        "项目进展"
+      ],
+      "summary": {
+        "markdownFile": "outcomes/projects/summary.md"
+      },
+      "cover": "/assets/uploads/899983fe-bf1e-44e6-a391-d73999e34a56.png",
+      "gallery": [
+        {
+          "label": "项目主图",
+          "image": "",
+          "caption": ""
+        },
+        {
+          "label": "模型结构图",
+          "image": "",
+          "caption": ""
+        },
+        {
+          "label": "阶段成果图",
+          "image": "",
+          "caption": ""
+        }
+      ],
+      "rows": [],
+      "subsections": [],
+      "newsArticles": []
+    },
+    {
+      "slug": "awards",
+      "group": "研究成果",
+      "homeAnchor": "outcomes",
+      "title": "荣誉与获奖",
+      "english": "AWARDS",
+      "description": {
+        "markdownFile": "outcomes/awards/description.md"
+      },
+      "imageLabels": [
+        "获奖现场照片",
+        "证书或奖牌",
+        "相关活动图片"
+      ],
+      "columns": [
+        "时间",
+        "奖项名称",
+        "获奖者",
+        "颁奖单位",
+        "证明材料"
+      ],
+      "summary": {
+        "markdownFile": "outcomes/awards/summary.md"
+      },
+      "cover": "/assets/uploads/98e9db4a-49d4-49c0-b2f2-51d6bf16a77b.jpg",
+      "gallery": [
+        {
+          "label": "社会实践优秀指导教师",
+          "image": "/assets/uploads/3d1c5ec2-c40f-46a7-a2fe-00cba9bcacf2.png",
+          "caption": ""
+        },
+        {
+          "label": "导师团合影",
+          "image": "/assets/uploads/98e9db4a-49d4-49c0-b2f2-51d6bf16a77b.jpg",
+          "caption": ""
+        },
+        {
+          "label": "导师团合影",
+          "image": "/assets/uploads/aac05a4f-97b3-4359-9a05-bf9bee0b28e0.jpg",
+          "caption": ""
+        },
+        {
+          "label": "导师团交流",
+          "image": "/assets/uploads/5503c352-c975-4e74-94ee-cdbde1afb8f1.jpg",
+          "caption": ""
+        },
+        {
+          "label": "导师团座谈",
+          "image": "/assets/uploads/25fdb5bd-706d-4992-8751-46cb8275d431.jpg",
+          "caption": ""
+        },
+        {
+          "label": "第三届陕西省数学类专业课堂教学竞赛特等奖",
+          "image": "/assets/uploads/56924a72-897c-4303-9550-65188464de80.jpg",
+          "caption": ""
+        },
+        {
+          "label": "陕西省数学会2023年青年教师优秀论文二等奖",
+          "image": "/assets/uploads/866a687e-496b-436f-bf8b-9a3f0f21eb9d.jpg",
+          "caption": ""
+        }
+      ],
+      "rows": [],
+      "subsections": [],
+      "newsArticles": []
+    },
+    {
+      "slug": "patents",
+      "group": "研究成果",
+      "homeAnchor": "outcomes",
+      "title": "专利与技术成果",
+      "english": "PATENTS AND TECHNOLOGY",
+      "description": {
+        "markdownFile": "outcomes/patents/description.md"
+      },
+      "summary": {
+        "markdownFile": "outcomes/patents/summary.md"
+      },
+      "cover": "/assets/uploads/3bfaeea9-368c-42ed-b624-0cefdbb1e9da.png",
+      "gallery": [
+        {
+          "label": "用于纱线配方优化的性能预测方法、系统及存储介质",
+          "image": "/assets/uploads/4a1178c5-7076-4228-a054-5f6715949b29.jpg",
+          "caption": ""
+        },
+        {
+          "label": "多组分纤维复合纱线综合性能评估与智能预测系统 V1.0（软件著作权）",
+          "image": "/assets/uploads/c93b9a46-276f-48ac-88bf-ad978a4ba684.png",
+          "caption": ""
+        },
+        {
+          "label": "合金热处理设备中以自由落体方式换样的装置",
+          "image": "/assets/uploads/8f9958ca-a18a-493a-92f2-e37d476593ed.jpg",
+          "caption": ""
+        },
+        {
+          "label": "喷嘴间隙可调的环缝式气体雾化器",
+          "image": "/assets/uploads/9d34f462-8853-457f-858a-0199028f51b9.jpg",
+          "caption": ""
+        }
+      ],
+      "columns": [],
+      "rows": [],
+      "subsections": [],
+      "newsArticles": []
+    },
+    {
+      "slug": "events",
+      "group": "团队动态",
+      "homeAnchor": "news",
+      "title": "学术交流与团队活动",
+      "english": "EVENTS",
+      "description": "",
+      "imageLabels": [
+        "活动现场",
+        "报告或海报",
+        "团队合影"
+      ],
+      "columns": [
+        "日期",
+        "活动名称",
+        "地点",
+        "参与人员",
+        "报道链接"
+      ],
+      "summary": {
+        "markdownFile": "pages/news/events/summary.md"
+      },
+      "cover": "/campus-arch.jpeg",
+      "gallery": [
+        {
+          "label": "活动现场",
+          "image": "",
+          "caption": ""
+        },
+        {
+          "label": "报告或海报",
+          "image": "",
+          "caption": ""
+        },
+        {
+          "label": "团队合影",
+          "image": "",
+          "caption": ""
+        }
+      ],
+      "rows": [],
+      "subsections": [],
+      "newsArticles": [
+        {
+          "id": "zhengda-cup-2026-first-prize",
+          "title": "团队学生获第十六届“正大杯”全国总决赛一等奖",
+          "date": "2026-05-31",
+          "summary": "团队本科生邢艺耀带领团队完成的生成式人工智能学习模式调查作品，获第十六届“正大杯”本科组全国总决赛一等奖。冯进钤、贺飞跃、张利芝担任指导教师。",
+          "thumbnail": "/assets/uploads/f36a946b-6782-5835-886c-665b24c654dc.webp",
+          "images": [
+            {
+              "image": "/assets/uploads/f36a946b-6782-5835-886c-665b24c654dc.webp",
+              "caption": "“正大杯”第十六届全国大学生市场调查与分析大赛本科组全国总决赛一等奖获奖证书"
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "数据驱动的科学工程建模与计算团队",
+          "status": "published",
+          "externalUrl": "https://math.xpu.edu.cn/info/1013/6328.htm"
+        },
+        {
+          "id": "young-statisticians-annual-meeting-2026",
+          "title": "团队研究生参加青年统计学家分会2026年年会",
+          "date": "2026-04-16",
+          "summary": "团队师生赴西南财经大学参加青年统计学家分会2026年年会，了解统计学及相关交叉领域的研究进展，拓展学术视野，为数据驱动建模与科学工程计算研究积累方法参考。",
+          "source": "数据驱动的科学工程建模与计算团队",
+          "externalUrl": "https://stat.swufe.edu.cn/info/2271/31331.htm",
+          "thumbnail": "/assets/uploads/44f8800f-ad53-4555-89d8-01cca3139d54.jpg",
+          "images": [
+            {
+              "image": "/assets/uploads/44f8800f-ad53-4555-89d8-01cca3139d54.jpg",
+              "caption": "团队师生在青年统计学家分会2026年年会现场合影"
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "status": "published"
+        },
+        {
+          "id": "shaanxi-applied-math-youth-forum-2025",
+          "title": "第六届陕西省工业与应用数学学会青年学者论坛在我校举办",
+          "date": "2025-10-21",
+          "summary": "理学院与陕西省工业与应用数学学会联合举办青年学者论坛，六十余名青年学者围绕应用数学、学科交叉及人工智能赋能数学开展交流。",
+          "thumbnail": "/assets/uploads/b57ceba3-6b39-4f67-b7de-b034538a16c0.jpg",
+          "images": [
+            {
+              "image": "/assets/uploads/b57ceba3-6b39-4f67-b7de-b034538a16c0.jpg",
+              "caption": "第六届陕西省工业与应用数学学会青年学者论坛合影"
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "西安工程大学理学院",
+          "status": "published",
+          "externalUrl": "https://math.xpu.edu.cn/info/1011/5723.htm"
+        },
+        {
+          "id": "mlstat-2025-team-attendance",
+          "title": "团队研究生参加第三届机器学习与统计学国际会议",
+          "date": "2025-06-21",
+          "summary": "团队师生赴武汉大学参加第三届机器学习与统计学国际会议，了解机器学习与统计学交叉领域的研究进展，为数据驱动建模、预测不确定性分析与科学工程计算研究积累方法参考。",
+          "source": "数据驱动的科学工程建模与计算团队",
+          "externalUrl": "https://ml-stat.github.io/MLSTAT2025/",
+          "thumbnail": "/assets/uploads/676acb63-f2ae-42af-8552-e28d65d75b5b.jpg",
+          "images": [
+            {
+              "image": "/assets/uploads/676acb63-f2ae-42af-8552-e28d65d75b5b.jpg",
+              "caption": "第三届机器学习与统计学国际会议现场合影"
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "status": "published"
+        },
+        {
+          "id": "statistics-data-science-youth-forum-2024",
+          "title": "理学院举办2024年度统计与数据科学青年论坛",
+          "date": "2025-01-08",
+          "summary": "2024年度统计与数据科学青年论坛在西安工程大学举行，八十余名专家学者围绕统计理论、估计方法与智能统计等问题开展交流。冯进钤教授主持论坛，苏进参与学术报告。",
+          "thumbnail": "/assets/uploads/c8a12bb4-656f-4ad8-8767-78a112408ffe.jpg",
+          "images": [
+            {
+              "image": "/assets/uploads/c8a12bb4-656f-4ad8-8767-78a112408ffe.jpg",
+              "caption": "2024年度统计与数据科学青年论坛合影"
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "西安工程大学理学院",
+          "status": "published",
+          "externalUrl": "https://math.xpu.edu.cn/info/1011/5110.htm"
+        },
+        {
+          "id": "chen-lincong-academic-exchange-2024",
+          "title": "华侨大学陈林聪教授来理学院作学术交流",
+          "date": "2024-12-26",
+          "summary": "华侨大学陈林聪教授应邀介绍径向基函数神经网络在非线性随机振动研究中的应用，并为团队教师提供国家自然科学基金申请书指导。",
+          "thumbnail": "/assets/uploads/1eca17a0-f2e6-4ee9-b923-41b0fa0dbe32.png",
+          "images": [
+            {
+              "image": "/assets/uploads/1eca17a0-f2e6-4ee9-b923-41b0fa0dbe32.png",
+              "caption": "陈林聪教授来理学院开展学术交流（图片来源：西安工程大学理学院）"
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "西安工程大学理学院",
+          "status": "published",
+          "externalUrl": "https://math.xpu.edu.cn/info/1011/5098.htm"
+        },
+        {
+          "id": "1b49c120-62ea-4346-8d21-caed03ec802b",
+          "title": "课题组举行2026-2027学年第一学期第4次学术研讨和研究进展汇报会",
+          "date": "2026-10-12",
+          "summary": "24级，25级全体研究生汇报近期研究进展",
+          "thumbnail": "/assets/uploads/055c6ee7-8471-4f37-8d5e-972d4b5d8758.jpg",
+          "images": [
+            {
+              "image": "/assets/uploads/785d8d23-68c9-4e41-9cf4-8555a249d4da.jpg",
+              "caption": ""
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "",
+          "status": "published",
+          "externalUrl": ""
+        },
+        {
+          "id": "bf387f7c-ae79-4258-a2d0-51075e91113a",
+          "title": "课题组举行2026-2027学年第一学期第5次学术研讨和研究进展汇报会",
+          "date": "2026-10-19",
+          "summary": "",
+          "thumbnail": "/assets/uploads/61165869-4342-4abc-8309-c16fd5311e28.jpg",
+          "images": [
+            {
+              "image": "/assets/uploads/fe45d012-7a70-427f-837b-dc64f804208e.jpg",
+              "caption": ""
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "",
+          "status": "published",
+          "externalUrl": ""
+        },
+        {
+          "id": "ad21a277-0d5a-483f-b3a9-88db31438c04",
+          "title": "团队研究生李思露、舒颖获得2026年研究生国家奖学金",
+          "date": "2026-10-22",
+          "summary": "",
+          "thumbnail": "/assets/uploads/f4cc9144-beec-41e7-bc79-8b592713d66d.png",
+          "images": [
+            {
+              "image": "/assets/uploads/a0602e81-36fa-40fe-aa4e-3714204668a8.png",
+              "caption": ""
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "",
+          "status": "published",
+          "externalUrl": ""
+        },
+        {
+          "id": "e112a360-32bc-478a-931d-adaacff74b08",
+          "title": "课题组举行2026-2027学年第一学期第6次学术研讨和研究进展汇报会",
+          "date": "2026-10-26",
+          "pinned": false,
+          "summary": "",
+          "thumbnail": "/assets/uploads/f29f1e4f-4c8f-4dc7-a1d7-03bc6a83a902.jpg",
+          "images": [
+            {
+              "image": "/assets/uploads/1fced2e7-18e1-462b-9d73-f2b6c1a28681.jpg",
+              "caption": ""
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "",
+          "status": "published",
+          "externalUrl": "",
+          "imageSettings": {
+            "thumbnail": {
+              "crop": {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 0.4937601327150021,
+                "sourceWidth": 1500,
+                "sourceHeight": 2310
+              }
+            }
+          }
+        },
+        {
+          "id": "a2239874-77be-450d-a6f2-7bedc4b5dfea",
+          "title": "课题组举行“正大杯”第十七届全国大学生市场调查与分析大赛培训会",
+          "date": "2026-10-29",
+          "pinned": false,
+          "summary": "",
+          "thumbnail": "/assets/uploads/c76c3d9e-1731-4d0c-ac1e-96917aa902cb.jpg",
+          "images": [
+            {
+              "image": "/assets/uploads/ba9ffe6b-6df3-45ec-b44b-ed27c9ee1014.jpg",
+              "caption": ""
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "",
+          "status": "published",
+          "externalUrl": ""
+        },
+        {
+          "id": "cf9b96d9-3479-42a0-b7b0-8035f31ed2f6",
+          "title": "团队研究生获“华为杯”第八届中国研究生人工智能创新大赛二等奖",
+          "date": "2026-11-03",
+          "pinned": false,
+          "summary": "",
+          "thumbnail": "/assets/uploads/f15c3879-13b6-4172-8bb3-16a6e502af12.png",
+          "images": [
+            {
+              "image": "/assets/uploads/93253181-83d3-4ecc-80d0-d846563c3faa.png",
+              "caption": ""
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "",
+          "status": "published",
+          "externalUrl": ""
+        },
+        {
+          "id": "772e9ab2-d8ad-4521-8ead-7c22ace3e826",
+          "title": "课题组举行2026-2027学年第一学期第7次学术研讨和研究进展汇报会",
+          "date": "2026-11-04",
+          "pinned": false,
+          "summary": "",
+          "thumbnail": "/assets/uploads/0e31ee0e-a565-4ae5-9f8e-ce3ddf980f6f.jpg",
+          "images": [
+            {
+              "image": "/assets/uploads/e5bf4eab-7a9d-4a67-9dda-8c7636a55823.jpg",
+              "caption": ""
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "",
+          "status": "published",
+          "externalUrl": ""
+        },
+        {
+          "id": "c39ec8e7-d431-4fd4-b336-65e6b44b3383",
+          "title": "课题组举行2026-2027学年第一学期第8次学术研讨和研究进展汇报会",
+          "date": "2026-11-09",
+          "pinned": false,
+          "summary": "",
+          "thumbnail": "/assets/uploads/892819a5-f053-4a41-a047-9ce32699b030.jpg",
+          "images": [
+            {
+              "image": "/assets/uploads/a6fab2b5-c0bc-45df-8dd3-1d2b9d763ee7.jpg",
+              "caption": ""
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "",
+          "status": "published",
+          "externalUrl": ""
+        },
+        {
+          "id": "18090cb1-ef3f-4c6c-afba-8033f5d487b8",
+          "title": "团队研究生参加第十五届全国随机振动理论与应用学术会议",
+          "date": "2026-11-10",
+          "pinned": false,
+          "summary": "",
+          "thumbnail": "/assets/uploads/c8969c78-9c2f-4cdb-9e9b-f7403055a5bb.webp",
+          "images": [
+            {
+              "image": "/assets/uploads/a553befc-3af0-4041-881a-b82ce0f561b8.webp",
+              "caption": ""
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "",
+          "status": "published",
+          "externalUrl": ""
+        },
+        {
+          "id": "bde3d27f-f04d-4b84-9513-0ad431b16069",
+          "title": "团队研究生获 “华为杯” 第二十三届中国研究生数学建模竞赛奖项",
+          "date": "2026-11-14",
+          "pinned": false,
+          "summary": "",
+          "thumbnail": "/assets/uploads/1a7563e0-e9f4-42a0-aeba-bd8e4b1818e1.webp",
+          "images": [
+            {
+              "image": "/assets/uploads/c336af68-164c-4020-9256-2105fc81ebf3.webp",
+              "caption": ""
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "",
+          "status": "published",
+          "externalUrl": ""
+        },
+        {
+          "id": "7999b3f2-ca67-41d0-bab8-31f5ef81fbc1",
+          "title": "课题组举行2026-2027学年第一学期第9次学术研讨和研究进展汇报会",
+          "date": "2026-11-23",
+          "pinned": false,
+          "summary": "",
+          "thumbnail": "/assets/uploads/c460d916-acc1-4e23-a969-966e863c482f.webp",
+          "images": [
+            {
+              "image": "/assets/uploads/09ae28b3-9994-48db-b916-ffaa228d555e.webp",
+              "caption": ""
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "",
+          "status": "published",
+          "externalUrl": ""
+        },
+        {
+          "id": "b2343b5e-9150-45b0-8b16-5ce243af25d2",
+          "title": "课题组举行2026-2027学年第一学期第10次学术研讨和研究进展汇报会",
+          "date": "2026-11-30",
+          "pinned": false,
+          "summary": "",
+          "thumbnail": "/assets/uploads/ae19ad7f-5f59-4d62-bdf5-941d30aecd8c.webp",
+          "images": [
+            {
+              "image": "/assets/uploads/a2fbb4bb-11d7-4710-94ec-92a53d3ab87d.webp",
+              "caption": ""
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "",
+          "status": "published",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "slug": "updates",
+      "group": "团队动态",
+      "homeAnchor": "news",
+      "title": "最新论文与研究进展",
+      "english": "RESEARCH UPDATES",
+      "description": {
+        "markdownFile": "pages/news/updates/description.md"
+      },
+      "imageLabels": [
+        "论文封面",
+        "研究图像",
+        "成果展示图"
+      ],
+      "columns": [
+        "日期",
+        "成果标题",
+        "研究方向",
+        "简要说明",
+        "详情链接"
+      ],
+      "summary": "",
+      "cover": "/campus-arch.jpeg",
+      "gallery": [
+        {
+          "label": "论文封面",
+          "image": "",
+          "caption": ""
+        },
+        {
+          "label": "研究图像",
+          "image": "",
+          "caption": ""
+        },
+        {
+          "label": "成果展示图",
+          "image": "",
+          "caption": ""
+        }
+      ],
+      "rows": [],
+      "subsections": [],
+      "newsArticles": [
+        {
+          "id": "lisilu-innovation-fund-2026",
+          "title": "团队研究生李思露获批2026年研究生创新基金项目",
+          "date": "2026-06-04",
+          "summary": "团队研究生李思露主持的《基于储层计算的时间序列临界预警》获批西安工程大学研究生创新基金。项目由冯进钤教授指导，拟结合双储层随机耦合、非线性节点交互与功率谱预警指标，探索临界状态识别方法。",
+          "thumbnail": "/assets/uploads/b45f6ec4-1679-4eb1-a0f0-068172fa46a2.png",
+          "images": [
+            {
+              "image": "/assets/uploads/b45f6ec4-1679-4eb1-a0f0-068172fa46a2.png",
+              "caption": "项目拟采用的非线性随机耦合增强储层计算框架（来源：项目答辩材料，第12页）"
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "数据驱动的科学工程建模与计算团队",
+          "status": "published",
+          "externalUrl": ""
+        },
+        {
+          "id": "nscrc-chaos-2026",
+          "title": "团队在混沌系统状态预测研究中取得新进展",
+          "date": "2026-06-01",
+          "summary": "团队提出非线性随机耦合增强储层计算框架，在典型混沌系统实验中提高状态预测精度与有效预测时长，为复杂动力系统的数据驱动预测提供新方法。",
+          "externalUrl": "https://doi.org/10.1016/j.chaos.2026.118616",
+          "thumbnail": "/assets/uploads/48494261-806b-457e-9362-7696de2f48e0.png",
+          "images": [
+            {
+              "image": "/assets/uploads/48494261-806b-457e-9362-7696de2f48e0.png",
+              "caption": "论文首页截图：期刊、题目、作者及单位"
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "数据驱动的科学工程建模与计算团队",
+          "status": "published"
+        },
+        {
+          "id": "fmdef-mssp-2026",
+          "title": "团队在复杂随机系统智能建模研究领域取得新进展",
+          "date": "2026-04-09",
+          "summary": "团队提出流匹配密度估计框架，为随机动力系统的概率密度学习提供新方法。成果发表于国际期刊，由郭琴博士任第一作者，西安工程大学、西北大学和西北工业大学合作完成，训练机制采用免模拟设计。",
+          "thumbnail": "/assets/uploads/33f3557c-cb56-4d19-8983-5560cd422c49.png",
+          "images": [
+            {
+              "image": "/assets/uploads/33f3557c-cb56-4d19-8983-5560cd422c49.png",
+              "caption": "论文首页截图：期刊、题目、作者及单位"
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "数据驱动的科学工程建模与计算团队",
+          "status": "published",
+          "externalUrl": "https://math.xpu.edu.cn/info/1011/6146.htm"
+        },
+        {
+          "id": "fahp-nd-ftopsis-yarn-2026",
+          "title": "团队在多组分混纺纱质量评价研究中取得新进展",
+          "date": "2026-02-21",
+          "summary": "团队提出融合模糊层次分析与非线性动态模糊 TOPSIS 的混纺纱评价框架，提高案例样本的评分区分能力，为纺织材料多指标质量评价提供方法参考。",
+          "externalUrl": "https://doi.org/10.1007/s40815-026-02255-6",
+          "thumbnail": "/assets/uploads/f8785649-7c04-4e97-abce-0447cc2d7075.png",
+          "images": [
+            {
+              "image": "/assets/uploads/f8785649-7c04-4e97-abce-0447cc2d7075.png",
+              "caption": "论文首页截图：期刊、题目、作者及单位"
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "数据驱动的科学工程建模与计算团队",
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "slug": "more",
+      "group": "其他",
+      "homeAnchor": "other",
+      "title": "其他",
+      "english": "MORE",
+      "description": "",
+      "summary": "",
+      "cover": "",
+      "gallery": [
+        {
+          "label": "新图片",
+          "image": "",
+          "caption": "",
+          "layout": {
+            "x": 73.74851554848188,
+            "y": 2.3384753509631078,
+            "w": 26.25148445151812,
+            "h": 58.9469637610186
+          }
+        },
+        {
+          "label": "新图片",
+          "image": "/migrated-media/31d0c2ab-8828-43b0-8e04-20e7e588e4bc.png",
+          "caption": "论文的架构图",
+          "layout": {
+            "x": 0,
+            "y": 0.6733594515181212,
+            "w": 51.716286116552396,
+            "h": 30.958102078572203
+          }
+        }
+      ],
+      "columns": [
+        "标题",
+        "内容",
+        "链接"
+      ],
+      "rows": [],
+      "subsections": [],
+      "newsArticles": []
+    }
+  ],
+  "customSections": [
+    {
+      "id": "education",
+      "title": "人才培养",
+      "english": "",
+      "intro": "",
+      "body": "",
+      "image": "",
+      "items": [],
+      "subsections": [
+        {
+          "id": "education-courses",
+          "title": "教学课程",
+          "body": {
+            "markdownFile": "education/subsections/education-courses/body.md"
+          },
+          "image": "/assets/uploads/dd701b73-9491-4ff3-926a-b14db9db625f.png",
+          "url": "",
+          "items": []
+        },
+        {
+          "id": "education-student-awards",
+          "title": "学生获奖",
+          "body": {
+            "markdownFile": "education/subsections/education-student-awards/body.md"
+          },
+          "image": "/assets/uploads/28e94227-9c38-4c9e-b2a3-c4e0d6649730.webp",
+          "url": "",
+          "items": [
+            {
+              "title": "2024—2025学年本专科生国家奖学金",
+              "description": "",
+              "image": "/assets/uploads/d82cfaef-46b1-5265-9b1f-1a28e2dbfd84.webp",
+              "url": ""
+            },
+            {
+              "title": "2022年硕士研究生国家奖学金",
+              "description": "",
+              "image": "/assets/uploads/988e81b5-d2d6-5366-bd7d-bd38fa1e6e50.webp",
+              "url": ""
+            },
+            {
+              "title": "“华为杯” 第八届中国研究生人工智能创新大赛二等奖",
+              "description": "",
+              "image": "/assets/uploads/cbd74230-281f-438b-be86-7fe5ec0488e4.png",
+              "url": ""
+            },
+            {
+              "title": "“华为杯”第二十二届中国研究生数学建模竞赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/e699a5de-cbbc-5b3e-bdb9-77e1c956dbc8.webp",
+              "url": ""
+            },
+            {
+              "title": "“华为杯”第二十二届中国研究生数学建模竞赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/ede934ae-f275-51e5-9fcf-41101fab983d.webp",
+              "url": ""
+            },
+            {
+              "title": "“华为杯”第二十二届中国研究生数学建模竞赛二等奖",
+              "description": "",
+              "image": "/assets/uploads/1bc3edc1-775a-5290-b20b-cd8271f58ef2.webp",
+              "url": ""
+            },
+            {
+              "title": "“华为杯”第二十二届中国研究生数学建模竞赛二等奖",
+              "description": "",
+              "image": "/assets/uploads/45d8a0b0-49c4-54ff-960f-bec19be88e0c.webp",
+              "url": ""
+            },
+            {
+              "title": "“华为杯”第二十二届中国研究生数学建模竞赛二等奖",
+              "description": "",
+              "image": "/assets/uploads/f5cbd174-ab19-5594-b6bc-5b0c0f7381ae.webp",
+              "url": ""
+            },
+            {
+              "title": "“华为杯”第二十二届中国研究生数学建模竞赛二等奖",
+              "description": "",
+              "image": "/assets/uploads/beed8261-2e7f-5be5-8a0e-e4329262ca32.webp",
+              "url": ""
+            },
+            {
+              "title": "“华为杯”第二十二届中国研究生数学建模竞赛二等奖",
+              "description": "",
+              "image": "/assets/uploads/507a3c51-41a5-53fe-8269-8c74f66e6ac9.webp",
+              "url": ""
+            },
+            {
+              "title": "“华为杯”第二十一届中国研究生数学建模竞赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/7789457d-c316-5ba5-8a35-63308accba7f.webp",
+              "url": ""
+            },
+            {
+              "title": "“华为杯”第二十一届中国研究生数学建模竞赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/b2ddb106-7c42-5e12-8899-cce1d7414162.webp",
+              "url": ""
+            },
+            {
+              "title": "“华为杯”第二十一届中国研究生数学建模竞赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/020b6f50-a80b-5cf6-b85e-56440026d89f.webp",
+              "url": ""
+            },
+            {
+              "title": "“正大杯”第十六届全国大学生市场调查与分析大赛本科组全国总决赛一等奖",
+              "description": "",
+              "image": "/assets/uploads/f36a946b-6782-5835-886c-665b24c654dc.webp",
+              "url": ""
+            },
+            {
+              "title": "“正大杯”第十六届全国大学生市场调查与分析大赛陕西赛区本科组选拔赛一等奖",
+              "description": "",
+              "image": "/assets/uploads/d84a60ba-c51f-5d98-be54-f7a478daccb5.webp",
+              "url": ""
+            },
+            {
+              "title": "“正大杯”第十六届全国大学生市场调查与分析大赛陕西赛区研究生组选拔赛二等奖",
+              "description": "",
+              "image": "/assets/uploads/e1c0a343-fff4-5849-b577-5a672c8339c3.webp",
+              "url": ""
+            },
+            {
+              "title": "“正大杯”第十五届全国大学生市场调查与分析大赛研究生组全国总决赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/ea81b1e5-5b22-5ae3-bed9-cb52ba72a53a.webp",
+              "url": ""
+            },
+            {
+              "title": "“正大杯”第十五届全国大学生市场调查与分析大赛陕西赛区本科组选拔赛一等奖",
+              "description": "",
+              "image": "/assets/uploads/91d64736-37a2-5f9c-bc05-9541cf088a2d.webp",
+              "url": ""
+            },
+            {
+              "title": "“正大杯”第十五届全国大学生市场调查与分析大赛陕西赛区本科组选拔赛一等奖",
+              "description": "",
+              "image": "/assets/uploads/80154c64-e614-51c5-a6ba-83706683f16a.webp",
+              "url": ""
+            },
+            {
+              "title": "第七届“华数杯”全国大学生数学建模竞赛本科生组二等奖",
+              "description": "",
+              "image": "/assets/uploads/6b592502-c1bf-5a21-a65d-d7b0c8abcf0f.webp",
+              "url": ""
+            },
+            {
+              "title": "第七届“华数杯”全国大学生数学建模竞赛本科生组一等奖",
+              "description": "",
+              "image": "/assets/uploads/53e2df5b-e361-55f8-b27e-5180551e3850.webp",
+              "url": ""
+            },
+            {
+              "title": "2026年iCAN大学生创新创业大赛6G+X前沿转化挑战赛选拔赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/a52087e8-d4e8-5992-aa8d-a4e4f7a0ee61.webp",
+              "url": ""
+            },
+            {
+              "title": "2026年全国企业竞争模拟大赛数智沙盘赛道本科组三等奖",
+              "description": "",
+              "image": "/assets/uploads/6786d804-df10-5e38-9962-48e390d8087d.webp",
+              "url": ""
+            },
+            {
+              "title": "第六届“华数杯”全国大学生数学建模竞赛本科生组三等奖",
+              "description": "",
+              "image": "/assets/uploads/67fd7ff6-fc8a-51ad-a6cc-36be0001c210.webp",
+              "url": ""
+            },
+            {
+              "title": "2024年数维杯国际大学生数学建模竞赛决赛提名奖",
+              "description": "",
+              "image": "/assets/uploads/a9545f52-f206-5ce3-a3a2-ed567cfd31fb.webp",
+              "url": ""
+            },
+            {
+              "title": "2025年美国大学生数学建模竞赛（MCM）H奖（Honorable Mention）",
+              "description": "",
+              "image": "/assets/uploads/b8fbf8ed-e630-5380-9723-a0eb44b11569.webp",
+              "url": ""
+            },
+            {
+              "title": "国家级大学生创新创业项目结题证明",
+              "description": "",
+              "image": "/assets/uploads/e068ae6c-e9ea-5f7f-b18e-cfa731633bec.webp",
+              "url": ""
+            },
+            {
+              "title": "第十二届全国大学生统计建模大赛陕西赛区（陕西、西藏）选拔赛本科生组二等奖",
+              "description": "",
+              "image": "/assets/uploads/41ed215b-0825-537f-adc7-7f42eeb69b92.webp",
+              "url": ""
+            },
+            {
+              "title": "第九届全国应用统计专业学位研究生案例大赛西北赛区一等奖",
+              "description": "",
+              "image": "/assets/uploads/972caf03-16bf-5eac-824b-9d660dd2054e.webp",
+              "url": ""
+            },
+            {
+              "title": "第十二届全国大学生统计建模大赛陕西赛区（陕西、西藏）选拔赛本科生组二等奖",
+              "description": "",
+              "image": "/assets/uploads/9ddc173f-1843-5edb-a31c-920d23f24918.webp",
+              "url": ""
+            },
+            {
+              "title": "第十二届全国大学生统计建模大赛陕西赛区（陕西、西藏）选拔赛本科生组二等奖",
+              "description": "",
+              "image": "/assets/uploads/3d996720-71d0-53ee-8e19-e9373aa6f920.webp",
+              "url": ""
+            },
+            {
+              "title": "第十三届“挑战杯”陕汽集团陕西省大学生创业计划竞赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/3fdc171b-fa15-5bbb-96ca-3c2b287c5140.webp",
+              "url": ""
+            },
+            {
+              "title": "2025年全国大学生数学建模竞赛本科组陕西赛区一等奖",
+              "description": "",
+              "image": "/assets/uploads/e79e2bf3-9b91-54c3-9939-924616e04a47.webp",
+              "url": ""
+            },
+            {
+              "title": "2025年全国大学生数学建模竞赛本科组陕西赛区二等奖",
+              "description": "",
+              "image": "/assets/uploads/f2009f6a-9e6f-51ab-8fdf-45cb2aa7dd90.webp",
+              "url": ""
+            },
+            {
+              "title": "第十七届全国大学生数学竞赛（数学B类）陕西赛区一等奖",
+              "description": "",
+              "image": "/assets/uploads/84ac3202-6ff9-5735-adca-886baae9b727.webp",
+              "url": ""
+            },
+            {
+              "title": "2025年全国大学生数学建模竞赛本科组陕西赛区二等奖",
+              "description": "",
+              "image": "/assets/uploads/031f3963-a85a-5a14-9d8d-b1ce7acc3355.webp",
+              "url": ""
+            },
+            {
+              "title": "2025年全国大学生数学建模竞赛本科组陕西赛区二等奖",
+              "description": "",
+              "image": "/assets/uploads/c7f34d65-7f78-51cd-ab1a-46a187098b0b.webp",
+              "url": ""
+            },
+            {
+              "title": "第十一届全国大学生统计建模大赛陕西赛区（陕西、西藏）选拔赛本科生组二等奖",
+              "description": "",
+              "image": "/assets/uploads/ca42fb5b-7bef-5ddc-aba9-91359300b0f2.webp",
+              "url": ""
+            },
+            {
+              "title": "第十一届全国大学生统计建模大赛陕西赛区（陕西、西藏）选拔赛研究生组三等奖",
+              "description": "",
+              "image": "/assets/uploads/01aa4fcb-dee4-5be4-ac21-c3f189b6a151.webp",
+              "url": ""
+            },
+            {
+              "title": "第十一届全国大学生统计建模大赛陕西赛区（陕西、西藏）选拔赛本科生组二等奖",
+              "description": "",
+              "image": "/assets/uploads/9122f402-a927-5814-a3d3-e4e950fa040c.webp",
+              "url": ""
+            },
+            {
+              "title": "第十一届全国大学生统计建模大赛陕西赛区（陕西、西藏）选拔赛本科生组二等奖",
+              "description": "",
+              "image": "/assets/uploads/1f83f2d5-a278-5857-bc43-5e3764ac69e8.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学第十三届研究生数学建模竞赛校赛一等奖",
+              "description": "",
+              "image": "/assets/uploads/ba827501-d08f-5d4d-b72c-75fa0f9675c9.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学第十三届研究生数学建模竞赛校赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/87761860-89df-5cbe-b071-bfc114f05c38.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学第十三届研究生数学建模竞赛校赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/8fe7b2e4-7048-5fa7-ac1e-662f995010c3.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学第十三届研究生数学建模竞赛校赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/6af1bec6-4f6b-5f0d-a4fb-c2beb9d80efe.webp",
+              "url": ""
+            },
+            {
+              "title": "2026届校级“优秀毕业生”荣誉称号（研究生）",
+              "description": "",
+              "image": "/assets/uploads/4fb882b4-5ea8-5f18-8773-aeb891c1c651.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学2026年研究生创新成果大赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/c3e5839c-4137-546c-a138-9932e1bb384d.webp",
+              "url": ""
+            },
+            {
+              "title": "校级青年五四奖章",
+              "description": "",
+              "image": "/assets/uploads/9293816e-2dab-5534-bb1a-06cc2d2575aa.webp",
+              "url": ""
+            },
+            {
+              "title": "2024—2025学年“公途经纬学生干部奖学金”",
+              "description": "",
+              "image": "/assets/uploads/133cef91-ed47-5500-9b72-b5287217d58f.webp",
+              "url": ""
+            },
+            {
+              "title": "2024—2025学年工程大奖学金一等奖",
+              "description": "",
+              "image": "/assets/uploads/e1f1047d-fa52-5629-9cf5-745d2f34f517.webp",
+              "url": ""
+            },
+            {
+              "title": "2024—2025学年校长奖学金",
+              "description": "",
+              "image": "/assets/uploads/77f1ab21-de99-5cc2-8b50-c5a0b62f9524.webp",
+              "url": ""
+            },
+            {
+              "title": "2024—2025学年研究生三等学业奖学金",
+              "description": "",
+              "image": "/assets/uploads/4eec5ded-8383-56ff-bdba-4dbee2d0c00b.webp",
+              "url": ""
+            },
+            {
+              "title": "2024—2025学年校级“优秀研究生”荣誉称号",
+              "description": "",
+              "image": "/assets/uploads/5126b5a3-919c-51fa-bd56-b3db1390dcb4.webp",
+              "url": ""
+            },
+            {
+              "title": "2024—2025学年校级“优秀研究生”荣誉称号",
+              "description": "",
+              "image": "/assets/uploads/d86436de-737c-544b-9de5-3ca9ad5a3c26.webp",
+              "url": ""
+            },
+            {
+              "title": "2024—2025学年校级“优秀学生干部”荣誉称号",
+              "description": "",
+              "image": "/assets/uploads/00b85bfd-09a8-5b0f-98c4-10e197db5ad6.webp",
+              "url": ""
+            },
+            {
+              "title": "2024—2025学年校级“优秀学生标兵”荣誉称号",
+              "description": "",
+              "image": "/assets/uploads/b2feb455-4bdd-5dee-88c4-67f25dec4a49.webp",
+              "url": ""
+            },
+            {
+              "title": "校级“五星级志愿者”荣誉称号",
+              "description": "",
+              "image": "/assets/uploads/9ae6893f-bc9f-52ff-80e7-b5640b77999a.webp",
+              "url": ""
+            },
+            {
+              "title": "校级“五星级志愿者”荣誉称号",
+              "description": "",
+              "image": "/assets/uploads/99b1e026-ea91-544a-a0ee-4fe1d6d95172.webp",
+              "url": ""
+            },
+            {
+              "title": "2024—2025学年校级“优秀学生”荣誉称号",
+              "description": "",
+              "image": "/assets/uploads/2fb13f42-9b99-5d7b-b613-488146aba818.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学首届研究生“文化中国”两创大赛校赛二等奖",
+              "description": "",
+              "image": "/assets/uploads/881bb915-70f0-5981-9873-5d2f4414423f.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学首届研究生“文化中国”两创大赛校赛二等奖",
+              "description": "",
+              "image": "/assets/uploads/b736761c-a0bf-5f12-acc6-98b08e738a4c.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学第十二届研究生数学建模竞赛校赛二等奖",
+              "description": "",
+              "image": "/assets/uploads/32adf127-ed18-51e5-b3f8-436ed282f65f.webp",
+              "url": ""
+            },
+            {
+              "title": "2023—2024学年研究生三等学业奖学金",
+              "description": "",
+              "image": "/assets/uploads/b0f47d96-3c46-5674-badf-407677b0f5da.webp",
+              "url": ""
+            },
+            {
+              "title": "2023—2024学年校级“优秀学生”荣誉称号",
+              "description": "",
+              "image": "/assets/uploads/ab5e61cd-478a-5da3-a481-4fe119480800.webp",
+              "url": ""
+            },
+            {
+              "title": "2023—2024学年校级“优秀学生干部”荣誉称号",
+              "description": "",
+              "image": "/assets/uploads/02b193de-77b8-561a-abee-463ac3375267.webp",
+              "url": ""
+            },
+            {
+              "title": "2023—2024学年工程大奖学金一等奖",
+              "description": "",
+              "image": "/assets/uploads/19b9af12-9077-5fdb-8687-b9f1381de0c5.webp",
+              "url": ""
+            },
+            {
+              "title": "2023—2024学年工程大奖学金一等奖",
+              "description": "",
+              "image": "/assets/uploads/2422562a-4e02-5a29-97db-2d6dc3f71025.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学第十一届研究生数学建模竞赛校赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/e19aba4d-afa7-581d-ae8b-e892a63b6beb.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学第十一届研究生数学建模竞赛校赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/d93a1b89-1bce-5999-a049-c3a476e74b22.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学第四十二届运动会“优秀志愿者”荣誉称号",
+              "description": "",
+              "image": "/assets/uploads/0f155d39-bd9a-597a-a140-a2dac446c5df.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学第十九届优秀硕士学位论文",
+              "description": "",
+              "image": "/assets/uploads/c67051c1-e7ea-5ddb-95e7-faf920320e3f.webp",
+              "url": ""
+            },
+            {
+              "title": "2023届校级“优秀毕业生”荣誉称号（研究生）",
+              "description": "",
+              "image": "/assets/uploads/031b4ed1-1a0c-567a-bebf-7f674423ee53.webp",
+              "url": ""
+            },
+            {
+              "title": "2021—2022学年校级“优秀研究生”荣誉称号",
+              "description": "",
+              "image": "/assets/uploads/da5f8670-90f4-534a-808a-64dcc1c37d9f.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学第九届研究生数学建模竞赛校赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/7f142e3a-8f1e-59cc-83e8-a6f16c8c45c9.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学2022年研究生创新成果大赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/6da1c9a6-0245-56f7-aaff-acecddaef99f.webp",
+              "url": ""
+            },
+            {
+              "title": "2022届校级“优秀学生干部”荣誉称号（研究生）",
+              "description": "",
+              "image": "/assets/uploads/a41dc56c-dc08-5ec1-abf7-85a84d16aca9.webp",
+              "url": ""
+            },
+            {
+              "title": "第四届西安工程大学研究生优秀科技论文征文大赛三等奖",
+              "description": "",
+              "image": "/assets/uploads/f11eab2c-85d0-5769-a9ab-d873c892afdf.webp",
+              "url": ""
+            },
+            {
+              "title": "第四届西安工程大学研究生优秀科技论文征文大赛优秀论文奖",
+              "description": "",
+              "image": "/assets/uploads/b82123c8-7854-51b8-a51d-746fb3bb32cf.webp",
+              "url": ""
+            },
+            {
+              "title": "校级“优秀共产党员”荣誉称号",
+              "description": "",
+              "image": "/assets/uploads/362bbe24-cc7b-5f7b-a93c-488d14981206.webp",
+              "url": ""
+            },
+            {
+              "title": "2019—2020学年校级“优秀研究生干部”荣誉称号",
+              "description": "",
+              "image": "/assets/uploads/57d82820-4201-5cca-b633-af9d36809318.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学2020年硕士研究生三等学业奖学金",
+              "description": "",
+              "image": "/assets/uploads/7e8bdda2-a5e2-545e-9b82-1cfe97d25b0d.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学2020年研究生优秀科技论文征文大赛一等奖",
+              "description": "",
+              "image": "/assets/uploads/6687d855-3f57-5807-9d84-69e802e89281.webp",
+              "url": ""
+            },
+            {
+              "title": "西安工程大学第十六届优秀硕士学位论文",
+              "description": "",
+              "image": "/assets/uploads/2f608390-5180-5397-be2e-5dadacb724a9.webp",
+              "url": ""
+            }
+          ]
+        },
+        {
+          "id": "education-graduate-destinations",
+          "title": "毕业生去向",
+          "body": {
+            "markdownFile": "education/subsections/education-graduate-destinations/body.md"
+          },
+          "image": "/assets/uploads/f8712edb-a345-470f-833b-4f36330c05e6.jpg",
+          "url": "",
+          "items": []
+        },
+        {
+          "id": "education-teaching-awards",
+          "title": "教学获奖",
+          "body": {
+            "markdownFile": "education/subsections/education-teaching-awards/body.md"
+          },
+          "image": "/assets/uploads/cf10c821-f4df-4dd8-aba9-dabdf954e659.png",
+          "url": "",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "journalCovers": [
+    {
+      "id": "chaos-solitons-fractals",
+      "title": "Chaos, Solitons & Fractals",
+      "aliases": [
+        "Chaos, Solitons & Fractals"
+      ],
+      "image": "/journal-covers/chaos-solitons-fractals.webp",
+      "sourceUrl": "https://shop.elsevier.com/journals/chaos-solitons-and-fractals/0960-0779",
+      "sourceImageUrl": "https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/09600779.jpg",
+      "issue": "出版社代表性封面"
+    },
+    {
+      "id": "mechanical-systems-signal-processing",
+      "title": "Mechanical Systems and Signal Processing",
+      "aliases": [
+        "Mechanical Systems and Signal Processing"
+      ],
+      "image": "/journal-covers/mechanical-systems-signal-processing.webp",
+      "sourceUrl": "https://shop.elsevier.com/journals/mechanical-systems-and-signal-processing/0888-3270",
+      "sourceImageUrl": "https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/08883270.jpg",
+      "issue": "出版社代表性封面"
+    },
+    {
+      "id": "applied-mathematics-computation",
+      "title": "Applied Mathematics and Computation",
+      "aliases": [
+        "Applied Mathematics and Computation"
+      ],
+      "image": "/journal-covers/applied-mathematics-computation.webp",
+      "sourceUrl": "https://shop.elsevier.com/journals/applied-mathematics-and-computation/0096-3003",
+      "sourceImageUrl": "https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/00963003.jpg",
+      "issue": "出版社代表性封面"
+    },
+    {
+      "id": "particuology",
+      "title": "Particuology",
+      "aliases": [
+        "Particuology"
+      ],
+      "image": "/journal-covers/particuology.webp",
+      "sourceUrl": "https://shop.elsevier.com/journals/particuology/1674-2001",
+      "sourceImageUrl": "https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/16742001.jpg",
+      "issue": "出版社代表性封面"
+    },
+    {
+      "id": "communications-nonlinear-science",
+      "title": "Communications in Nonlinear Science and Numerical Simulation",
+      "aliases": [
+        "Communications in Nonlinear Science and Numerical Simulation"
+      ],
+      "image": "/journal-covers/communications-nonlinear-science.webp",
+      "sourceUrl": "https://shop.elsevier.com/journals/communications-in-nonlinear-science-and-numerical-simulation/1007-5704",
+      "sourceImageUrl": "https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/10075704.jpg",
+      "issue": "出版社代表性封面"
+    },
+    {
+      "id": "physica-a",
+      "title": "Physica A",
+      "aliases": [
+        "Physica A"
+      ],
+      "image": "/journal-covers/physica-a.webp",
+      "sourceUrl": "https://shop.elsevier.com/journals/physica-a-statistical-mechanics-and-its-applications/0378-4371",
+      "sourceImageUrl": "https://copernic.udg.edu/QuimFort/PA_2009.pdf",
+      "issue": "2009年12月15日，第388卷第24期；赫罗纳大学作者文件第1页原始封面",
+      "sourcePageUrl": "https://copernic.udg.edu/QuimFort/fort.htm"
+    },
+    {
+      "id": "non-newtonian-fluid-mechanics",
+      "title": "Journal of Non-Newtonian Fluid Mechanics",
+      "aliases": [
+        "Journal of Non-Newtonian Fluid Mechanics"
+      ],
+      "image": "/journal-covers/non-newtonian-fluid-mechanics.webp",
+      "sourceUrl": "https://shop.elsevier.com/journals/journal-of-non-newtonian-fluid-mechanics/0377-0257",
+      "sourceImageUrl": "https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/03770257.jpg",
+      "issue": "出版社代表性封面"
+    },
+    {
+      "id": "international-journal-fuzzy-systems",
+      "title": "International Journal of Fuzzy Systems",
+      "aliases": [
+        "International Journal of Fuzzy Systems"
+      ],
+      "image": "/journal-covers/international-journal-fuzzy-systems.webp",
+      "sourceUrl": "https://link.springer.com/journal/40815",
+      "sourceImageUrl": "https://media.springernature.com/w440/springer-static/cover-hires/journal/40815?as=webp",
+      "issue": "出版社代表性封面"
+    },
+    {
+      "id": "nonlinear-dynamics",
+      "title": "Nonlinear Dynamics",
+      "aliases": [
+        "Nonlinear Dynamics"
+      ],
+      "image": "/journal-covers/nonlinear-dynamics.webp",
+      "sourceUrl": "https://link.springer.com/journal/11071",
+      "sourceImageUrl": "https://media.springernature.com/w440/springer-static/cover-hires/journal/11071?as=webp",
+      "issue": "出版社代表性封面"
+    },
+    {
+      "id": "european-physical-journal-special-topics",
+      "title": "The European Physical Journal Special Topics",
+      "aliases": [
+        "The European Physical Journal Special Topics"
+      ],
+      "image": "/journal-covers/european-physical-journal-special-topics.webp",
+      "sourceUrl": "https://link.springer.com/journal/11734",
+      "sourceImageUrl": "https://media.springernature.com/w440/springer-static/cover-hires/journal/11734?as=webp",
+      "issue": "出版社代表性封面"
+    },
+    {
+      "id": "evolutionary-intelligence",
+      "title": "Evolutionary Intelligence",
+      "aliases": [
+        "Evolutionary Intelligence"
+      ],
+      "image": "/journal-covers/evolutionary-intelligence.webp",
+      "sourceUrl": "https://link.springer.com/journal/12065",
+      "sourceImageUrl": "https://media.springernature.com/w440/springer-static/cover-hires/journal/12065?as=webp",
+      "issue": "出版社代表性封面"
+    },
+    {
+      "id": "electronic-research-archive",
+      "title": "Electronic Research Archive",
+      "aliases": [
+        "Electronic Research Archive"
+      ],
+      "image": "/journal-covers/electronic-research-archive.webp",
+      "sourceUrl": "https://www.aimspress.com/journal/era",
+      "sourceImageUrl": "https://wqketang.cn-beijing.oss.aliyuncs.com/image/journal_prod/2026-07-21/7f008981-7bd1-4d20-a122-3526449283a5.jpg",
+      "issue": "电子期刊代表性封面；SciOpen 2026年第34卷第7期期次页展示",
+      "sourcePageUrl": "https://www.sciopen.com/journal/join_journal/stage_page?id=1897482149150007298&issn=2688-1594&issueIndex=2079468714414772225&stage=5"
+    },
+    {
+      "id": "applied-mathematics-chinese",
+      "title": "应用数学学报",
+      "aliases": [
+        "应用数学学报"
+      ],
+      "image": "/journal-covers/applied-mathematics-chinese.webp",
+      "sourceUrl": "https://applmath.cjoe.ac.cn/jweb_yysxxb/CN/home",
+      "sourceImageUrl": "https://applmath.cjoe.ac.cn/jweb_yysxxb/fileup/0254-3079/COVER/20260920133000.jpg",
+      "issue": "2026年第49卷第5期"
+    },
+    {
+      "id": "chaos",
+      "title": "Chaos",
+      "aliases": [
+        "Chaos"
+      ],
+      "image": "/journal-covers/chaos.webp",
+      "sourceUrl": "https://pubs.aip.org/aip/cha",
+      "sourceImageUrl": "https://publishing.aip.org/wp-content/uploads/2024/03/2024_productguide.pdf",
+      "issue": "2023年10月，第33卷第10期；AIP官方产品目录第22页"
+    },
+    {
+      "id": "aip-advances",
+      "title": "AIP Advances",
+      "aliases": [
+        "AIP Advances"
+      ],
+      "image": "/journal-covers/aip-advances.webp",
+      "sourceUrl": "https://pubs.aip.org/aip/adv",
+      "sourceImageUrl": "https://aipp.silverchair-cdn.com/aipp/content_public/journal/adv/issue/16/9/1/m_adv.2026.16.issue-9.largecover.jpeg",
+      "issue": "2026年9月，第16卷第9期；AIP官网原始封面",
+      "sourcePageUrl": "https://pubs.aip.org/aip/adv"
+    },
+    {
+      "id": "physical-review-e",
+      "title": "Physical Review E",
+      "aliases": [
+        "Physical Review E"
+      ],
+      "image": "/journal-covers/physical-review-e.webp",
+      "sourceUrl": "https://journals.aps.org/pre",
+      "sourceImageUrl": "https://journals.aps.org/pre/issues/108/3/deliverables/front-cover/print/1",
+      "issue": "2023年9月，第108卷第3-A期"
+    },
+    {
+      "id": "complexity",
+      "title": "Complexity",
+      "aliases": [
+        "Complexity"
+      ],
+      "image": "/journal-covers/complexity.webp",
+      "sourceUrl": "https://www.wiley.com/en-us/Complexity-p-10990526",
+      "sourceImageUrl": "https://media.wiley.com/journal/10990526-cover.jpg",
+      "issue": "Wiley出版社代表性封面"
+    },
+    {
+      "id": "textile-research-journal",
+      "title": "Textile Research Journal",
+      "aliases": [
+        "Textile Research Journal"
+      ],
+      "image": "/journal-covers/textile-research-journal.webp",
+      "sourceUrl": "https://journals.sagepub.com/home/trj",
+      "sourceImageUrl": "https://sage.cnpereading.com/storage/sage/journal/article/TRJ/2026/TRJ_2026_96_15-16/unzip/sptrj_96_15-16_coverfig.png",
+      "issue": "2026年8月，第96卷第15—16期；Sage中国平台原始封面",
+      "sourcePageUrl": "https://sage.cnpereading.com/toc/trjb/96/15-16"
+    },
+    {
+      "id": "international-journal-bifurcation-chaos",
+      "title": "International Journal of Bifurcation and Chaos",
+      "aliases": [
+        "International Journal of Bifurcation and Chaos"
+      ],
+      "image": "/journal-covers/international-journal-bifurcation-chaos.webp",
+      "sourceUrl": "https://www.worldscientific.com/worldscinet/ijbc",
+      "sourceImageUrl": "https://www.math.auckland.ac.nz/~berndk/covers/ijbc07.jpg",
+      "issue": "2007年第17卷第8期；作者所在奥克兰大学封面展示页",
+      "sourcePageUrl": "https://www.math.auckland.ac.nz/~berndk/covers/index.html"
+    },
+    {
+      "id": "acta-physica-sinica",
+      "title": "物理学报",
+      "aliases": [
+        "Acta Physica Sinica",
+        "物理学报"
+      ],
+      "image": "/journal-covers/acta-physica-sinica.webp",
+      "sourceUrl": "https://wulixb.iphy.ac.cn",
+      "sourceImageUrl": "https://faculty.ecnu.edu.cn/picture/article/1867/50/eb/885a8b334638bb40246547aed9cb/9ba1af19-557b-4d11-9faa-48530164515e.pdf",
+      "issue": "2015年第64卷第3期；华东师范大学作者文件第2页"
+    },
+    {
+      "id": "ciesc-journal",
+      "title": "化工学报",
+      "aliases": [
+        "CIESC Journal",
+        "化工学报"
+      ],
+      "image": "/journal-covers/ciesc-journal.webp",
+      "sourceUrl": "https://hgxb.cip.com.cn/CN/home",
+      "sourceImageUrl": "https://hgxb.cip.com.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=44588",
+      "issue": "2025年第76卷第12期；官方封面文件第1页右侧正封面"
+    }
+  ],
+  "newsRoutes": {
+    "events:chen-lincong-academic-exchange-2024": "10001",
+    "events:statistics-data-science-youth-forum-2024": "10002",
+    "events:mlstat-2025-team-attendance": "10003",
+    "events:shaanxi-applied-math-youth-forum-2025": "10004",
+    "updates:fahp-nd-ftopsis-yarn-2026": "10005",
+    "updates:fmdef-mssp-2026": "10006",
+    "events:young-statisticians-annual-meeting-2026": "10007",
+    "events:zhengda-cup-2026-first-prize": "10008",
+    "updates:nscrc-chaos-2026": "10009",
+    "updates:lisilu-innovation-fund-2026": "10010",
+    "events:1b49c120-62ea-4346-8d21-caed03ec802b": "10011",
+    "events:bf387f7c-ae79-4258-a2d0-51075e91113a": "10012",
+    "events:ad21a277-0d5a-483f-b3a9-88db31438c04": "10013",
+    "events:e112a360-32bc-478a-931d-adaacff74b08": "10014",
+    "events:a2239874-77be-450d-a6f2-7bedc4b5dfea": "10015",
+    "events:cf9b96d9-3479-42a0-b7b0-8035f31ed2f6": "10016",
+    "events:772e9ab2-d8ad-4521-8ead-7c22ace3e826": "10017",
+    "events:c39ec8e7-d431-4fd4-b336-65e6b44b3383": "10018",
+    "events:18090cb1-ef3f-4c6c-afba-8033f5d487b8": "10019",
+    "events:bde3d27f-f04d-4b84-9513-0ad431b16069": "10020",
+    "events:7999b3f2-ca67-41d0-bab8-31f5ef81fbc1": "10021",
+    "events:b2343b5e-9150-45b0-8b16-5ce243af25d2": "10022"
+  },
+  "siteChrome": {
+    "homeLabel": "首页",
+    "homeIntroductionTitle": "课题组简介",
+    "homeNewsTitle": "最新动态",
+    "footerCopyright": "© 数据驱动的科学工程建模与计算团队 版权所有",
+    "footerAddress": "地址：陕西省西安市临潼区陕鼓大道58号",
+    "teamLogo": "/brand/team-computational-crystal.svg",
+    "teamEnglishName": "Data-Driven Modeling and Computation for Science and Engineering Research Group",
+    "universityLogo": "/brand/xpu-emblem.png",
+    "universityName": "西安工程大学",
+    "universityUrl": "",
+    "schoolLogo": "/brand/school-of-science-logo.png",
+    "schoolName": "理学院",
+    "schoolUrl": "https://math.xpu.edu.cn",
+    "journalsTitle": "发表期刊",
+    "journalsIntro": {
+      "markdownFile": "outcomes/publications/journals-introduction.md"
+    }
+  }
+}

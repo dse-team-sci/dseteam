@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="512" height="512" viewBox="58 58 396 396"
+     role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">计算晶格：数据驱动的科学工程建模与计算团队标志</title>
+  <desc id="logo-description">八个三角计算单元构成有层次的六边形晶格，青绿连续曲线穿行其中，表达从离散计算到连续模型的联系。</desc>
+
+  <defs>
+    <linearGradient id="facet-blue" x1="150" y1="108" x2="352" y2="406"
+                    gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2C629B"/>
+      <stop offset="1" stop-color="#173D77"/>
+    </linearGradient>
+    <linearGradient id="facet-marine" x1="330" y1="108" x2="360" y2="350"
+                    gradientUnits="userSpaceOnUse">
+      <stop stop-color="#347A99"/>
+      <stop offset="1" stop-color="#245685"/>
+    </linearGradient>
+    <linearGradient id="continuous-flow" x1="102" y1="310" x2="410" y2="207"
+                    gradientUnits="userSpaceOnUse">
+      <stop stop-color="#248F98"/>
+      <stop offset="0.55" stop-color="#2CA6A2"/>
+      <stop offset="1" stop-color="#167987"/>
+    </linearGradient>
+
+    <!-- 用透明缝隙区分单元，并为连续曲线留出通道。 -->
+    <mask id="lattice-clearance" maskUnits="userSpaceOnUse"
+          x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#FFFFFF"/>
+      <g fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 165 106 L 210 215 L 347 106
+                 M 74 256 L 210 215 L 165 406
+                 M 210 215 L 286 302
+                 M 165 406 L 286 302 L 347 406
+                 M 438 256 L 286 302 L 347 106"
+              stroke-width="6"/>
+        <path d="M 102 310
+                 C 150 318 180 248 214 207
+                 C 249 162 279 171 300 213
+                 C 322 257 321 310 354 289
+                 C 377 275 394 229 410 207"
+              stroke-width="42"/>
+      </g>
+    </mask>
+  </defs>
+
+  <!-- 以不规则三角单元塑造计算域。 -->
+  <g id="finite-elements" mask="url(#lattice-clearance)">
+    <path d="M 165 106 L 347 106 L 210 215 Z" fill="url(#facet-blue)"/>
+    <path d="M 165 106 L 210 215 L 74 256 Z" fill="#173D77"/>
+    <path d="M 74 256 L 210 215 L 165 406 Z" fill="#123462"/>
+    <path d="M 165 406 L 210 215 L 286 302 Z" fill="url(#facet-blue)"/>
+    <path d="M 165 406 L 286 302 L 347 406 Z" fill="#173D77"/>
+    <path d="M 347 406 L 286 302 L 438 256 Z" fill="url(#facet-blue)"/>
+    <path d="M 438 256 L 330 292 L 303 246 L 347 106 Z" fill="url(#facet-marine)"/>
+    <path d="M 347 106 L 286 302 L 210 215 Z" fill="#245785"/>
+  </g>
+
+  <!-- 让连续演化穿过离散计算结构。 -->
+  <path id="model-flow"
+        d="M 102 310
+           C 150 318 180 248 214 207
+           C 249 162 279 171 300 213
+           C 322 257 321 310 354 289
+           C 377 275 394 229 410 207"
+        fill="none" stroke="url(#continuous-flow)" stroke-width="24"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
