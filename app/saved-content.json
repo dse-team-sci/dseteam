@@ -1307,6 +1307,24 @@
           "source": "",
           "status": "published",
           "externalUrl": ""
+        },
+        {
+          "id": "guide-2026-12-07-seminar",
+          "title": "课题组举行2026-2027学年第一学期第11次学术研讨和研究进展汇报会",
+          "date": "2026-12-07",
+          "summary": "",
+          "thumbnail": "/assets/uploads/guide-2026-12-07-seminar.webp",
+          "images": [
+            {
+              "image": "/assets/uploads/guide-2026-12-07-seminar1.webp",
+              "caption": "研讨现场"
+            }
+          ],
+          "attachment": "",
+          "attachmentName": "",
+          "source": "",
+          "status": "published",
+          "externalUrl": ""
         }
       ]
     },
@@ -2284,7 +2302,8 @@
     "events:18090cb1-ef3f-4c6c-afba-8033f5d487b8": "10019",
     "events:bde3d27f-f04d-4b84-9513-0ad431b16069": "10020",
     "events:7999b3f2-ca67-41d0-bab8-31f5ef81fbc1": "10021",
-    "events:b2343b5e-9150-45b0-8b16-5ce243af25d2": "10022"
+    "events:b2343b5e-9150-45b0-8b16-5ce243af25d2": "10022",
+    "events:guide-2026-12-07-seminar": "10023"
   },
   "siteChrome": {
     "homeLabel": "首页",
