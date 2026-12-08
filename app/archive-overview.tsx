@@ -58,14 +58,14 @@ export function ArchiveOverview({ content, kind, activeSlug, onOpen, onOpenNewsA
         const href = `/archive/${encodeURIComponent(item.slug)}`;
         const open = onOpen ? () => onOpen(item.slug) : undefined;
         const newsArticles = kind === "news" && isHomeNewsArchive(item)
-          ? selectArchiveNewsArticles(item, content.newsRoutes, Boolean(onOpenNewsArticle))
+          ? selectArchiveNewsArticles(item, Boolean(onOpenNewsArticle))
           : null;
-        const newsPictures = newsArticles ? selectArchiveNewsPictures(item, archiveIndex, content.newsRoutes, Boolean(onOpenNewsArticle)) : [];
+        const newsPictures = newsArticles ? selectArchiveNewsPictures(item, archiveIndex, Boolean(onOpenNewsArticle)) : [];
         const body = newsArticles
           ? newsArticles.length > 0
             ? <ul className="home-news-items">{newsArticles.map(({ article, articleIndex }) => {
               const articleOpen = onOpenNewsArticle ? () => onOpenNewsArticle(archiveIndex, articleIndex) : undefined;
-              return <li key={article.id}><ArchiveOverviewLink href={newsArticleHref(item, article, content.newsRoutes) ?? ""} onClick={articleOpen} className="home-news-item">
+              return <li key={article.id}><ArchiveOverviewLink href={newsArticleHref(item, article) ?? ""} onClick={articleOpen} className="home-news-item">
                 <span><MarkdownInline source={newsArticleTitle(article)} /></span>
                 {article.date && <time dateTime={article.date}>{article.date}</time>}
               </ArchiveOverviewLink></li>;

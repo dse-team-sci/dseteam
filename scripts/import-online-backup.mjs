@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, open, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 import { separatePageMarkdown } from "./content-library.mjs";
+import { loadNews, stringifyArticleFile } from "./news-library.mjs";
 
 const run = promisify(execFile);
 const root = path.resolve(import.meta.dirname, "..");
@@ -93,7 +94,31 @@ function newsPathSegment(value) {
   return encodeURIComponent(value);
 }
 
+// 新闻稿的标题、日期等写入 Markdown 文首；沿用当前仓库已固定的网址，导入不会改变任何已分享的链接。
+function newsArticleFile(article, body, existing) {
+  return stringifyArticleFile({
+    title: article.title, date: article.date,
+    slug: existing?.slug, aliases: existing?.aliases,
+    status: article.status === "draft" ? "draft" : undefined,
+    pinned: article.pinned === true ? true : undefined,
+    cover: article.thumbnail,
+    images: (article.images ?? []).map(({ image, caption }) => caption ? { image, caption } : image),
+    source: article.source, externalUrl: article.externalUrl,
+    attachment: article.attachment, attachmentName: article.attachmentName,
+    summary: article.summary, imageSettings: article.imageSettings,
+  }, body);
+}
+
+function currentNewsUrls() {
+  try {
+    return new Map(loadNews({ root }).records.map(({ article }) => [article.id, { slug: article.slug, aliases: article.aliases }]));
+  } catch (error) {
+    throw new Error("无法读取当前新闻网址，已停止导入以免改变已发布的链接：" + error.message);
+  }
+}
+
 function publicSnapshot(content, uploads) {
+  const existingUrls = currentNewsUrls();
   let draftsRemoved = 0;
   const referenced = new Set();
   const activeRoutes = new Set();
@@ -150,9 +175,9 @@ function publicSnapshot(content, uploads) {
       const pathKey = articlePath.toLowerCase();
       if (occupiedPaths.has(pathKey)) throw new Error("重复的新闻 Markdown 路径 " + articlePath);
       occupiedPaths.add(pathKey);
-      newsFiles.set(articlePath, body);
-      return article;
-    });
+      newsFiles.set(articlePath, newsArticleFile(article, body, existingUrls.get(article.id)));
+      return null;
+    }).filter(Boolean);
   }
 
   const pages = separatePageMarkdown(snapshot);

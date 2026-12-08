@@ -26,7 +26,7 @@ export function NewsListContent({ content, section, onBack, onOpenArticle, inclu
   const parentTitle = content.sectionTitles[section.homeAnchor as keyof SiteContent["sectionTitles"]] || section.group;
   const back = { title: parentTitle, href: `/${section.homeAnchor}#archive-${encodeURIComponent(section.slug)}`, onClick: onBack };
   const gallery = section.gallery.filter((item) => item.image.trim() || item.caption.trim());
-  const articles = section.newsArticles.filter((article) => includeDrafts || (isPublishedArticle(article) && newsArticleHref(section, article, content.newsRoutes))).sort(compareNewsArticles);
+  const articles = section.newsArticles.filter((article) => includeDrafts || (isPublishedArticle(article) && newsArticleHref(section, article))).sort(compareNewsArticles);
   const pageCount = Math.max(1, Math.ceil(articles.length / newsPageSize));
   const currentPage = Number.isSafeInteger(page) ? Math.max(1, Math.min(pageCount, page)) : 1;
   const shown = includeDrafts ? articles : articles.slice((currentPage - 1) * newsPageSize, currentPage * newsPageSize);
@@ -38,7 +38,7 @@ export function NewsListContent({ content, section, onBack, onOpenArticle, inclu
     <section className="news-archive-list" aria-label={`${section.title}新闻列表`}>
       {articles.length > 0 ? <div className="detail-news-list">
         {shown.map((article) => {
-          const href = newsArticleHref(section, article, content.newsRoutes) ?? "";
+          const href = newsArticleHref(section, article) ?? "";
           const open = onOpenArticle ? () => onOpenArticle(article.id) : undefined;
           const picture = newsArticlePreviewImage(article);
           const excerpt = newsArticleExcerpt(article);
@@ -72,10 +72,9 @@ export function NewsListContent({ content, section, onBack, onOpenArticle, inclu
   </DetailLayout>;
 }
 
-export function NewsArticleContent({ section, article, newsRoutes, onBack, onOpenArticle }: {
+export function NewsArticleContent({ section, article, onBack, onOpenArticle }: {
   section: ArchiveItem;
   article: NewsArticle;
-  newsRoutes?: SiteContent["newsRoutes"];
   onBack?: () => void;
   onOpenArticle?: (id: string) => void;
 }) {
@@ -83,7 +82,7 @@ export function NewsArticleContent({ section, article, newsRoutes, onBack, onOpe
   const back = { title: section.title, href: `/archive/${encodeURIComponent(section.slug)}`, onClick: onBack };
   const isPdf = article.attachment.toLowerCase().split("?")[0].endsWith(".pdf");
   const images = article.images.filter((item) => item.image && !article.body.includes(item.image));
-  const articles = section.newsArticles.filter((item) => newsArticleHref(section, item, newsRoutes)).sort(compareNewsArticles);
+  const articles = section.newsArticles.filter((item) => newsArticleHref(section, item)).sort(compareNewsArticles);
   const articleIndex = articles.findIndex((item) => item.id === article.id);
   const neighbors = [
     { label: "上一篇：", article: articles[articleIndex - 1], rel: "prev" },
@@ -109,7 +108,7 @@ export function NewsArticleContent({ section, article, newsRoutes, onBack, onOpe
         <span className="news-article-navigation-label">{label}</span>
         {neighbor ? onOpenArticle
           ? <button type="button" onClick={() => onOpenArticle(neighbor.id)}><MarkdownInline source={newsArticleTitle(neighbor)} /></button>
-          : <a href={sitePath(newsArticleHref(section, neighbor, newsRoutes))} rel={rel}><MarkdownInline source={newsArticleTitle(neighbor)} /></a>
+          : <a href={sitePath(newsArticleHref(section, neighbor))} rel={rel}><MarkdownInline source={newsArticleTitle(neighbor)} /></a>
           : <span className="news-article-navigation-empty">没有了</span>}
       </div>)}
     </nav>}
@@ -117,7 +116,7 @@ export function NewsArticleContent({ section, article, newsRoutes, onBack, onOpe
 }
 
 export function NewsListPage({ content, section }: { content: SiteContent; section: ArchiveItem }) {
-  const publishedCount = section.newsArticles.filter(article => newsArticleHref(section, article, content.newsRoutes)).length;
+  const publishedCount = section.newsArticles.filter(article => newsArticleHref(section, article)).length;
   const pageCount = Math.max(1, Math.ceil(publishedCount / newsPageSize));
   const pages = Array.from({ length: pageCount }, (_, index) =>
     <NewsListContent key={index} content={content} section={section} page={index + 1} />,

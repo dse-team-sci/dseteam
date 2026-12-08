@@ -1,0 +1,138 @@
+// 新闻网址与素材的命令行工具。
+//   node scripts/news-urls.mjs media    把稿件文件夹里的图片、附件复制到 public/assets/news/（构建前自动运行）
+//   node scripts/news-urls.mjs assign   为已发布但还没有 slug 或日期的稿件写入文首（发布工作流在合并后运行）
+//   node scripts/news-urls.mjs check [--base <git 引用>] [--summary <文件>] [--comment <文件>] [--site-url <网址>]
+//                                       检查稿件并列出每篇新闻发布后的网址（PR 检查运行）
+import { execFileSync } from "node:child_process";
+import { appendFileSync, cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { addFrontMatterFields, loadNews, newsDirectory, newsMediaPrefix } from "./news-library.mjs";
+
+const root = path.resolve(import.meta.dirname, "..");
+const [command, ...rest] = process.argv.slice(2);
+const options = {};
+for (let index = 0; index < rest.length; index += 2) options[rest[index].replace(/^--/, "")] = rest[index + 1];
+
+function fail(problems) {
+  console.error("新闻稿需要修改：");
+  for (const problem of problems) console.error(`  - ${problem}`);
+  process.exit(1);
+}
+
+function copyMedia() {
+  const source = path.join(root, newsDirectory);
+  const target = path.join(root, "public", ...newsMediaPrefix.split("/").filter(Boolean));
+  rmSync(target, { recursive: true, force: true });
+  let count = 0;
+  const walk = directory => {
+    for (const name of readdirSync(directory)) {
+      if (name.startsWith(".")) continue;
+      const full = path.join(directory, name);
+      if (statSync(full).isDirectory()) walk(full);
+      else if (!/\.md$/i.test(name)) {
+        const destination = path.join(target, path.relative(source, full).normalize("NFC"));
+        cpSync(full, destination);
+        count++;
+      }
+    }
+  };
+  if (existsSync(source)) walk(source);
+  console.log(`新闻素材：已复制 ${count} 个文件到 public${newsMediaPrefix}/`);
+}
+
+function assign() {
+  const { records, problems, warnings } = loadNews({ root });
+  for (const warning of warnings) console.warn(`提示：${warning}`);
+  if (problems.length) fail(problems);
+  let changed = 0;
+  for (const { article, meta } of records) {
+    if (article.status === "draft") continue;
+    const fields = {};
+    if (meta.generatedSlug) fields.slug = meta.generatedSlug;
+    if (meta.generatedDate) fields.date = meta.generatedDate;
+    if (!Object.keys(fields).length) continue;
+    writeFileSync(meta.file, addFrontMatterFields(readFileSync(meta.file, "utf8"), fields));
+    console.log(`已固定网址 /news/${article.slug}/ ← ${path.relative(root, meta.file)}（${article.title}）`);
+    changed++;
+  }
+  if (!changed) console.log("没有需要固定网址的新闻稿。");
+}
+
+function loadBase(reference) {
+  const directory = mkdtempSync(path.join(tmpdir(), "news-base-"));
+  try {
+    const archive = execFileSync("git", ["archive", reference, "app/saved-content.json", newsDirectory], { cwd: root, maxBuffer: 512 * 1024 * 1024 });
+    execFileSync("tar", ["-x", "-C", directory], { input: archive });
+    return loadNews({ root: directory });
+  } catch (error) {
+    console.warn(`提示：无法读取 ${reference} 的新闻稿，跳过网址变化检查（${error.message.split("\n")[0]}）`);
+    return null;
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+}
+
+function cell(value) {
+  return String(value).replace(/\|/g, "\\|").replace(/\n/g, " ");
+}
+
+function check() {
+  const current = loadNews({ root });
+  const problems = [...current.problems];
+  const base = options.base ? loadBase(options.base) : null;
+  const siteUrl = (options["site-url"] ?? "").replace(/\/+$/, "");
+
+  // 已经写进 main 的网址必须继续可用：要么仍是某篇稿件的 slug，要么列在 aliases 中。
+  if (base) {
+    const available = new Set(current.records.flatMap(({ article }) => [article.slug, ...article.aliases]));
+    for (const { article, meta } of base.records) {
+      if (article.status === "draft" || !meta.storedSlug) continue;
+      if (!available.has(meta.storedSlug)) {
+        problems.push(`已发布的网址 /news/${meta.storedSlug}/（${article.title}）不再存在。请恢复 slug；确需改网址时，把旧值写入新稿的 aliases`);
+      }
+    }
+  }
+
+  const before = new Map((base?.records ?? []).map(record => [record.article.id, record]));
+  const rows = [];
+  for (const { category, article, meta } of current.records) {
+    const previous = before.get(article.id);
+    const changed = !previous || previous.category !== category || previous.article.title !== article.title
+      || previous.article.date !== article.date || previous.article.status !== article.status
+      || previous.meta.storedSlug !== meta.storedSlug || previous.article.body !== article.body;
+    if (base && !changed) continue;
+    const url = `${siteUrl}/news/${article.slug}/`;
+    rows.push([
+      article.status === "draft" ? "草稿（不公开）" : previous ? "修改" : "新增",
+      article.title,
+      meta.generatedDate ? `${article.date}（未填写，按合并当天）` : article.date || "—",
+      article.status === "draft" ? "发布时生成" : meta.generatedSlug ? `${url}（合并后固定）` : url,
+      path.relative(root, meta.file),
+    ]);
+  }
+
+  const lines = ["### 新闻网址预览", ""];
+  if (rows.length) {
+    lines.push("| 状态 | 标题 | 日期 | 发布后的网址 | 文件 |", "| --- | --- | --- | --- | --- |");
+    for (const row of rows) lines.push(`| ${row.map(cell).join(" | ")} |`);
+  } else {
+    lines.push("本次修改不涉及新闻稿。");
+  }
+  if (problems.length) lines.push("", "#### 需要修改", "", ...problems.map(problem => `- ${problem}`));
+  if (current.warnings.length) lines.push("", "#### 提示", "", ...current.warnings.map(warning => `- ${warning}`));
+  const report = lines.join("\n") + "\n";
+  console.log(report);
+  if (options.summary) appendFileSync(options.summary, report);
+  // 只有涉及新闻稿或发现问题时才在 PR 下留言。
+  if (options.comment && (rows.length || problems.length)) writeFileSync(options.comment, `<!-- news-url-preview -->\n${report}`);
+  if (problems.length) process.exit(1);
+}
+
+if (command === "media") copyMedia();
+else if (command === "assign") assign();
+else if (command === "check") check();
+else {
+  console.log("用法：node scripts/news-urls.mjs media | assign | check [--base 引用] [--summary 文件] [--comment 文件] [--site-url 网址]");
+  process.exitCode = 1;
+}

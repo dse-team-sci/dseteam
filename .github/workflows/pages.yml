@@ -18,7 +18,8 @@ jobs:
     outputs:
       pages-enabled: ${{ steps.repository.outputs.pages-enabled }}
     permissions:
-      contents: read
+      # 写权限只用于把首次发布时生成的新闻网址写回稿件文首。
+      contents: write
       pages: read
     steps:
       - uses: actions/checkout@v6
@@ -41,6 +42,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Fix URLs of newly published news
+        run: node scripts/news-urls.mjs assign
       - name: Build static site
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
@@ -55,6 +58,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: out
+      # 网址已随本次部署生效；写回 main 后，以后改标题、日期或栏目都沿用它。
+      - name: Save news URLs to main
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          if [ -z "$(git status --porcelain -- content/news)" ]; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- content/news
+          git commit -m "Record URLs of newly published news"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main || exit 1
+          done
+          echo "::warning::新闻网址未能写回 main，下次发布时会重新写入。"
+          exit 1
 
   deploy:
     needs: build

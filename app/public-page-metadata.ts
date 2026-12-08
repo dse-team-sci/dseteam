@@ -49,7 +49,7 @@ export function publicPages(content: SiteContent): PublicPage[] {
     if (archive.slug === "publications") add(`${path}/journals`, chrome.journalsTitle, `查看${content.siteName}已发表论文的期刊封面与期刊信息。`);
     if (!isHomeNewsArchive(archive)) continue;
     for (const article of archive.newsArticles.filter(isPublishedArticle)) {
-      const articlePath = newsArticleHref(archive, article, content.newsRoutes);
+      const articlePath = newsArticleHref(archive, article);
       if (!articlePath) continue;
       const title = newsArticleTitle(article);
       const isPdfRedirect = article.attachment.startsWith("/assets/uploads/") && article.attachment.toLowerCase().split("?")[0].endsWith(".pdf");
@@ -105,6 +105,16 @@ export function publicPageMetadata(content: SiteContent, path: string): Metadata
     openGraph: { title, description, url: canonical, siteName, locale: "zh_CN", images,
       ...(page.articleDate ? { type: "article", publishedTime: page.articleDate } : { type: "website" }) },
     twitter: { card: images ? "summary_large_image" : "summary", title, description, images: images?.map((item) => item.url) },
+  };
+}
+
+/** 旧地址跳转页：canonical 指向新网址，不进入搜索索引。 */
+export function redirectPageMetadata(content: SiteContent, target: string, title: string): Metadata {
+  const canonical = new URL(sitePagePath(target), siteOrigin()).href;
+  return {
+    title: `${searchPlainText(title)}｜${searchPlainText(content.siteName)}`,
+    alternates: { canonical },
+    robots: { index: false, follow: true },
   };
 }
 

@@ -1,0 +1,48 @@
+name: News check
+
+# 每个 PR 检查稿件格式、列出新闻发布后的网址，并试构建整站。
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: news-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check news and preview URLs
+        id: news
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          name="${GITHUB_REPOSITORY#*/}"
+          site="https://$owner.github.io/$name"
+          if [ "${name,,}" = "$owner.github.io" ]; then site="https://$owner.github.io"; fi
+          node scripts/news-urls.mjs check --base "origin/$BASE_REF" --site-url "$site" \
+            --summary "$GITHUB_STEP_SUMMARY" --comment "$RUNNER_TEMP/news-comment.md"
+      - name: Post URL preview on the pull request
+        if: always() && steps.news.outcome != 'skipped'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          [ -f "$RUNNER_TEMP/news-comment.md" ] || exit 0
+          gh pr comment "$PR" --edit-last --create-if-none --body-file "$RUNNER_TEMP/news-comment.md"
+      - name: Build static site
+        run: npm run build

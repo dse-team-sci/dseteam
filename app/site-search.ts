@@ -13,7 +13,7 @@ function resultType(id: string, href: string): SearchResultType {
   if (href.startsWith("/research")) return "research";
   if (href.startsWith("/archive/projects")) return "projects";
   if (href.startsWith("/archive/awards") || href.startsWith("/custom/education/education-student-awards")) return "awards";
-  if (href === "/news" || /^\/archive\/(?:events|updates)(?:\/|$|#)/.test(href) || /^\/info\/(?:1011|1012)\/\d+\.htm$/.test(href)) return "news";
+  if (href === "/news" || href.startsWith("/news/") || /^\/archive\/(?:events|updates)(?:\/|$|#)/.test(href)) return "news";
   if (href.startsWith("/custom/education")) return "education";
   return "pages";
 }
@@ -133,7 +133,7 @@ export function buildSearchIndex(content: SiteContent): SearchDocument[] {
     addBody(`archive-${index}`, archive.title, body, href, parent);
     if (newsArchive) {
       published.forEach((article, articleIndex) => {
-        const articleHref = newsArticleHref(archive, article, content.newsRoutes);
+        const articleHref = newsArticleHref(archive, article);
         if (!articleHref) return;
         const isPdf = article.attachment.toLowerCase().split("?")[0].endsWith(".pdf");
         const images = !isPdf ? article.images.filter((item) => item.image && !article.body.includes(item.image)).map((item) => item.caption) : [];

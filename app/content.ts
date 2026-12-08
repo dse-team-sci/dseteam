@@ -5,6 +5,7 @@ import type { SiteChrome } from "./site-chrome";
 import type { JournalCover } from "./journal-covers";
 import type { ImageOwner } from "./image-settings";
 import type { NewsRoutes } from "./news-routes";
+import { isNewsArchive, loadNews } from "../scripts/news-library.mjs";
 
 export type PhotoLayout = { x: number; y: number; w: number; h: number };
 export type GalleryItem = ImageOwner & { label: string; image: string; caption: string; layout?: PhotoLayout; layoutMobile?: PhotoLayout };
@@ -13,6 +14,12 @@ export type NewsArticle = ImageOwner & {
   pinned?: boolean;
   images: Array<ImageOwner & { image: string; caption: string }>; attachment: string; attachmentName: string; source: string;
   status: "draft" | "published"; externalUrl: string;
+  /** 正式网址 /news/<slug>，首次发布时生成，此后不随标题、日期或栏目变化。 */
+  slug: string;
+  /** 曾经使用过的 slug，旧网址会跳转到正式网址。 */
+  aliases: string[];
+  /** 旧站的 /info/1011/<编号>.htm 等地址，只做跳转。 */
+  legacyPaths: string[];
 };
 
 export { isPublishedArticle } from "./home-news";
@@ -77,7 +84,7 @@ export type SiteContent = {
   customSections: CustomSection[];
 };
 
-type StoredArchive = Omit<ArchiveItem, "newsArticles"> & { newsArticles: Omit<NewsArticle, "body">[] };
+type StoredArchive = Omit<ArchiveItem, "newsArticles"> & { newsArticles: Omit<NewsArticle, "body" | "slug" | "aliases" | "legacyPaths">[] };
 type StoredSiteContent = Omit<SiteContent, "archives"> & { archives: StoredArchive[] };
 
 function readMarkdown(file: string) {
@@ -108,14 +115,20 @@ function newsBody(slug: string, articleId: string) {
   return body;
 }
 
+// 新闻稿以 content/news/<栏目>/ 下的 Markdown 为准，标题、日期等写在文首；网址由 scripts/news-library.mjs 统一生成。
 export function getSiteContent(): SiteContent {
   const content = restoreMarkdown(savedContent) as StoredSiteContent;
+  const news = loadNews({ content: savedContent });
+  if (news.problems.length) throw new Error(`新闻稿需要修改：\n${news.problems.join("\n")}`);
   const archives = content.archives.map(archive => ({
     ...archive,
-    newsArticles: archive.newsArticles.map(article => ({
-      ...article,
-      body: newsBody(archive.slug, article.id),
-    })),
+    newsArticles: isNewsArchive(archive)
+      ? news.records.filter(record => record.category === archive.slug)
+        .map(record => ({ ...record.article, legacyPaths: record.legacyPaths.map(item => item.path) }))
+      : archive.newsArticles.map(article => ({
+        ...article, slug: "", aliases: [], legacyPaths: [],
+        body: newsBody(archive.slug, article.id),
+      })),
   }));
   return { ...content, archives };
 }
