@@ -10,7 +10,14 @@ import "./people-overviews.css";
 import "./detail-pages.css";
 import "./image-carousel-controls.css";
 import "./public-typography.css";
+import { defaultSiteChrome } from "./site-chrome";
 import { sitePath } from "./site-path";
+
+const teamIcon = {
+  url: sitePath(defaultSiteChrome.teamLogo),
+  type: "image/svg+xml",
+  sizes: "any",
+};
 
 export const metadata: Metadata = {
   title: "数据驱动的科学工程建模与计算团队",
@@ -18,8 +25,8 @@ export const metadata: Metadata = {
   // Public pages opt in through publicPageMetadata; editor and account routes stay unindexed.
   robots: { index: false, follow: false },
   icons: {
-    icon: sitePath("/favicon.svg"),
-    shortcut: sitePath("/favicon.svg"),
+    icon: teamIcon,
+    shortcut: teamIcon,
   },
 };
 
