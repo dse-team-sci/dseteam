@@ -22,16 +22,20 @@ npm run preview
 
 | 目录 | 内容 |
 | --- | --- |
-| `content/news/` | 新闻正文，每篇一份 |
+| `content/news/` | 新闻稿，每篇一份 Markdown，标题、日期等写在文首 |
 | `content/pages/` | 首页、联系我们和栏目的文字介绍 |
 | `content/team/` | 团队成员的研究简介 |
 | `content/research/` | 研究方向、研究主题和代表成果说明 |
 | `content/outcomes/` | 论文、项目、专利和获奖档案的文字介绍 |
 | `content/education/` | 人才培养总览及子栏目的正文 |
 
-`app/saved-content.json` 保存标题、日期、栏目顺序、论文与获奖表格、新闻编号、配图和版式。字段中的 `markdownFile` 是相对 `content/` 的路径。素材放在 `public/`。
+`app/saved-content.json` 保存页面标题、栏目顺序、论文与获奖表格、旧站新闻编号、配图和版式。字段中的 `markdownFile` 是相对 `content/` 的路径。素材放在 `public/`。
 
-修改已有新闻时，可直接在 GitHub 编辑对应的 `.md`。新增新闻时，新增 Markdown 文件，在对应栏目的 `newsArticles` 中添加相同 ID 的元数据。团队活动（`events`）和团队动态（`updates`）还需在 `newsRoutes` 为新稿分配一个尚未使用的编号。沿用已公开稿件的 ID 和编号以保证原链接有效。PDF 或 Word 资料可以作为附件，新闻页始终展示 Markdown 正文。
+新闻的发布步骤见 [content/news/README.md](content/news/README.md)。新增新闻只需在栏目文件夹上传一份 Markdown（连同照片和 PDF/Word 原文），开头写标题和日期，不再修改 JSON 或登记编号。新闻网址形如 `/news/<slug>/`，首次合并发布时由标题自动生成并写回稿件，之后改标题、日期或栏目都不变。旧站的 `/info/1011/<编号>.htm` 等地址保留为跳转页。
+
+每个 PR 会运行「News check」：检查稿件格式，在 PR 下列出每篇新闻发布后的网址，并试构建整站。本地可运行 `npm run news:check`。
+
+`npm run import:online` 仍会用线上备份整体替换 `content/`，导入时沿用当前稿件已固定的网址。
 
 仍使用原后台时，先由负责人发布修改，再从「备份与恢复」下载线上备份。在本地运行以下命令。导入需安装 `unzip`，会核对线上发布版本、正文哈希及包内附件。
 

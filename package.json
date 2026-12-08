@@ -3,11 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.13.0" },
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
-    "build": "next build && node scripts/finalize-export.mjs",
-    "dev": "next dev",
+    "build": "node scripts/news-urls.mjs media && next build && node scripts/finalize-export.mjs",
+    "dev": "node scripts/news-urls.mjs media && next dev",
     "preview": "node scripts/preview.mjs",
+    "news:check": "node scripts/news-urls.mjs check --base origin/main",
+    "news:assign": "node scripts/news-urls.mjs assign",
     "import:online": "node scripts/import-online-backup.mjs"
   },
   "dependencies": {
@@ -15,6 +19,7 @@
     "katex": "0.18.7",
     "marked": "file:vendor/marked-15.0.12.tgz",
     "next": "16.3.4",
+    "pinyin-pro": "3.29.5",
     "react": "19.2.6",
     "react-dom": "19.2.6"
   },

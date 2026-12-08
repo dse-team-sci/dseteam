@@ -16,7 +16,7 @@ export function HomepageContent({ content, contactId = "contact", onNewsClick, o
   onContactClick?: () => void;
   pauseNewsAutoplay?: boolean;
 }) {
-  const news = selectHomeNews(content.archives, content.newsRoutes, Boolean(onArticleClick));
+  const news = selectHomeNews(content.archives, Boolean(onArticleClick));
   const pictures = selectHomeNewsPictures(news);
   const chrome = getSiteChrome(content);
   return <div className="home-surface">

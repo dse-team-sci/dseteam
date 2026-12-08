@@ -1,5 +1,5 @@
 import type { ArchiveItem, NewsArticle } from "./content";
-import { newsArticlePath, type NewsRoutes } from "./news-routes";
+import { newsArticlePath } from "./news-routes";
 import { resolveSiteChromeImage } from "./site-chrome";
 
 import { imageSettings, type ImageSettings } from "./image-settings";
@@ -27,8 +27,8 @@ export function newsArticleTitle(article: NewsArticle) {
   return article.title.trim() || "未命名新闻稿";
 }
 
-export function newsArticleHref(section: ArchiveItem, article: NewsArticle, routes?: NewsRoutes) {
-  return isPublishedArticle(article) ? newsArticlePath(section.slug, article.id, routes) : undefined;
+export function newsArticleHref(section: ArchiveItem, article: NewsArticle) {
+  return isPublishedArticle(article) && isHomeNewsArchive(section) ? newsArticlePath(article) : undefined;
 }
 
 export function compareNewsArticles(a: Pick<NewsArticle, "date" | "pinned">, b: Pick<NewsArticle, "date" | "pinned">) {
@@ -36,21 +36,21 @@ export function compareNewsArticles(a: Pick<NewsArticle, "date" | "pinned">, b: 
   return pinnedOrder || (b.date?.trim() ?? "").localeCompare(a.date?.trim() ?? "");
 }
 
-export function selectArchiveNewsArticles(section: ArchiveItem, routes?: NewsRoutes, privatePreview = false): { article: NewsArticle; articleIndex: number }[] {
+export function selectArchiveNewsArticles(section: ArchiveItem, privatePreview = false): { article: NewsArticle; articleIndex: number }[] {
   if (!isHomeNewsArchive(section)) return [];
-  return section.newsArticles.flatMap((article, articleIndex) => isPublishedArticle(article) && (privatePreview || newsArticleHref(section, article, routes)) ? [{ article, articleIndex }] : [])
+  return section.newsArticles.flatMap((article, articleIndex) => isPublishedArticle(article) && (privatePreview || newsArticleHref(section, article)) ? [{ article, articleIndex }] : [])
     .sort((a, b) => compareNewsArticles(a.article, b.article))
     .slice(0, homeNewsLimit);
 }
 
-export function selectHomeNews(archives: ArchiveItem[], routes?: NewsRoutes, privatePreview = false): HomeNewsItem[] {
+export function selectHomeNews(archives: ArchiveItem[], privatePreview = false): HomeNewsItem[] {
   return archives.flatMap((section, archiveIndex) => isHomeNewsArchive(section)
-    ? section.newsArticles.flatMap((article, articleIndex) => isPublishedArticle(article) && (privatePreview || newsArticleHref(section, article, routes))
+    ? section.newsArticles.flatMap((article, articleIndex) => isPublishedArticle(article) && (privatePreview || newsArticleHref(section, article))
       ? [{
         title: newsArticleTitle(article),
         date: article.date?.trim() ?? "",
         ...(article.pinned !== undefined ? { pinned: article.pinned } : {}),
-        href: newsArticleHref(section, article, routes) ?? "",
+        href: newsArticleHref(section, article) ?? "",
         thumbnail: resolveSiteChromeImage(article.thumbnail ?? "") ?? "",
         ...(imageSettings(article, "thumbnail") ? { settings: imageSettings(article, "thumbnail") } : {}),
         archiveIndex,
@@ -69,10 +69,10 @@ export function selectHomeNewsPictures(news: readonly HomeNewsItem[]): HomeNewsI
   }).slice(0, homeNewsLimit);
 }
 
-export function selectArchiveNewsPictures(section: ArchiveItem, archiveIndex: number, routes?: NewsRoutes, privatePreview = false): (HomeNewsItem & { sourceImageField: string })[] {
+export function selectArchiveNewsPictures(section: ArchiveItem, archiveIndex: number, privatePreview = false): (HomeNewsItem & { sourceImageField: string })[] {
   if (!isHomeNewsArchive(section)) return [];
   return section.newsArticles.flatMap((article, articleIndex) => {
-    if (!isPublishedArticle(article) || (!privatePreview && !newsArticleHref(section, article, routes))) return [];
+    if (!isPublishedArticle(article) || (!privatePreview && !newsArticleHref(section, article))) return [];
     const thumbnail = resolveSiteChromeImage(article.thumbnail ?? "");
     const picture = thumbnail
       ? { thumbnail, sourceImageField: "thumbnail", ...(imageSettings(article, "thumbnail") ? { settings: imageSettings(article, "thumbnail") } : {}) }
@@ -84,7 +84,7 @@ export function selectArchiveNewsPictures(section: ArchiveItem, archiveIndex: nu
       title: newsArticleTitle(article),
       date: article.date?.trim() ?? "",
       ...(article.pinned !== undefined ? { pinned: article.pinned } : {}),
-      href: newsArticleHref(section, article, routes) ?? "",
+      href: newsArticleHref(section, article) ?? "",
       ...picture,
       archiveIndex,
       articleIndex,

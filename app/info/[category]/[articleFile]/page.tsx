@@ -1,36 +1,29 @@
 import { notFound } from "next/navigation";
 import { getSiteContent } from "../../../content";
-import { appearanceStyle } from "../../../appearance";
-import { resolveNewsArticleRoute } from "../../../news-routes";
-import { NewsArticleContent } from "../../../news-articles";
-import { publicPageMetadata, publicPages } from "../../../public-page-metadata";
-import { SiteFooter, SiteHeader } from "../../../site-shell";
+import { findNewsRedirect, newsRedirects } from "../../../news-routes";
+import { redirectPageMetadata } from "../../../public-page-metadata";
+import { StaticRedirect } from "../../../static-redirect";
 
-type NewsPageParams = { params: Promise<{ category: string; articleFile: string }> };
+// 旧站地址 /info/1011/<编号>.htm 保留为跳转页，分享出去的链接仍打开同一篇新闻。
+type Params = { params: Promise<{ category: string; articleFile: string }> };
 
 export function generateStaticParams() {
-  return publicPages(getSiteContent()).flatMap(({ path }) => {
-    const parts = /^\/info\/(\d+)\/(\d+\.htm)$/.exec(path);
+  return newsRedirects(getSiteContent()).flatMap(({ from }) => {
+    const parts = /^\/info\/(\d+)\/(\d+\.htm)$/.exec(from);
     return parts ? [{ category: parts[1], articleFile: parts[2] }] : [];
   });
 }
 
-export default async function NewsArticlePage({ params }: NewsPageParams) {
+export default async function LegacyNewsPage({ params }: Params) {
   const { category, articleFile } = await params;
-  const content = await getSiteContent();
-  const resolved = resolveNewsArticleRoute(content, category, articleFile);
-  if (!resolved) notFound();
-  const { section, article } = resolved;
-  return <main className="archive-page news-detail-page site-page" style={appearanceStyle(content.appearance, content.appearanceMobile)}>
-    <SiteHeader content={content} active={section.homeAnchor} />
-    <NewsArticleContent section={section} article={article} newsRoutes={content.newsRoutes} />
-    <SiteFooter content={content} />
-  </main>;
+  const redirect = findNewsRedirect(getSiteContent(), `/info/${category}/${articleFile}`);
+  if (!redirect) notFound();
+  return <StaticRedirect path={redirect.to} label={redirect.title} />;
 }
 
-export async function generateMetadata({ params }: NewsPageParams) {
+export async function generateMetadata({ params }: Params) {
   const { category, articleFile } = await params;
-  const content = await getSiteContent();
-  if (!resolveNewsArticleRoute(content, category, articleFile)) return { robots: { index: false, follow: false } };
-  return publicPageMetadata(content, `/info/${category}/${articleFile}`);
+  const content = getSiteContent();
+  const redirect = findNewsRedirect(content, `/info/${category}/${articleFile}`);
+  return redirect ? redirectPageMetadata(content, redirect.to, redirect.title) : { robots: { index: false, follow: false } };
 }

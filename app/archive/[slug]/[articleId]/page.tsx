@@ -1,39 +1,33 @@
-import { publicPageMetadata } from "../../../public-page-metadata";
 import { notFound } from "next/navigation";
-import { getSiteContent, isPublishedArticle } from "../../../content";
-import { newsArticlePath } from "../../../news-routes";
-import { isHomeNewsArchive } from "../../../home-news";
-import { appearanceStyle } from "../../../appearance";
-import { NewsArticleContent } from "../../../news-articles";
+import { getSiteContent } from "../../../content";
+import { findNewsRedirect, newsRedirects } from "../../../news-routes";
+import { redirectPageMetadata } from "../../../public-page-metadata";
 import { StaticRedirect } from "../../../static-redirect";
-import { SiteFooter, SiteHeader } from "../../../site-shell";
+
+// 动态站时期的 /archive/<栏目>/<稿件标识> 地址，直接跳到 /news/<slug>，不经过 .htm 中转。
+type Params = { params: Promise<{ slug: string; articleId: string }> };
+
+function legacyPath(slug: string, articleId: string) {
+  return `/archive/${encodeURIComponent(slug)}/${encodeURIComponent(articleId)}`;
+}
 
 export function generateStaticParams() {
+  return newsRedirects(getSiteContent()).flatMap(({ from }) => {
+    const parts = /^\/archive\/([^/]+)\/([^/]+)$/.exec(from);
+    return parts ? [{ slug: decodeURIComponent(parts[1]), articleId: decodeURIComponent(parts[2]) }] : [];
+  });
+}
+
+export default async function LegacyArchiveNewsPage({ params }: Params) {
+  const { slug, articleId } = await params;
+  const redirect = findNewsRedirect(getSiteContent(), legacyPath(slug, articleId));
+  if (!redirect) notFound();
+  return <StaticRedirect path={redirect.to} label={redirect.title} />;
+}
+
+export async function generateMetadata({ params }: Params) {
+  const { slug, articleId } = await params;
   const content = getSiteContent();
-  return content.archives.filter(isHomeNewsArchive).flatMap(section =>
-    section.newsArticles.filter(article => isPublishedArticle(article) && newsArticlePath(section.slug, article.id, content.newsRoutes))
-      .map(article => ({ slug: section.slug, articleId: article.id })),
-  );
-}
-
-export default async function NewsArticlePage({ params }: { params: Promise<{ slug: string; articleId: string }> }) {
-  const { slug, articleId } = await params;
-  const content = await getSiteContent();
-  const section = content.archives.find((item) => item.slug === slug);
-  const article = section?.newsArticles.find((item) => item.id === articleId);
-  if (!section || !isHomeNewsArchive(section) || !article || !isPublishedArticle(article)) notFound();
-  const path = newsArticlePath(slug, articleId, content.newsRoutes);
-  if (!path) notFound();
-  if (slug === "events" || slug === "updates") return <StaticRedirect path={path} label="查看新闻" />;
-  return <main className="archive-page news-detail-page site-page" style={appearanceStyle(content.appearance, content.appearanceMobile)}>
-    <SiteHeader content={content} active={section.homeAnchor} />
-    <NewsArticleContent section={section} article={article} newsRoutes={content.newsRoutes} />
-    <SiteFooter content={content} />
-  </main>;
-}
-
-export async function generateMetadata({ params }: { params: Promise<{ slug: string; articleId: string }> }) {
-  const { slug, articleId } = await params;
-  const content = await getSiteContent();
-  return publicPageMetadata(content, newsArticlePath(slug, articleId, content.newsRoutes) ?? `/archive/${encodeURIComponent(slug)}/${encodeURIComponent(articleId)}`);
+  const redirect = findNewsRedirect(content, legacyPath(slug, articleId));
+  return redirect ? redirectPageMetadata(content, redirect.to, redirect.title) : { robots: { index: false, follow: false } };
 }

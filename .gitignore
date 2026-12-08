@@ -7,3 +7,4 @@
 *.log
 *.zip
 .DS_Store
+/public/assets/news/
