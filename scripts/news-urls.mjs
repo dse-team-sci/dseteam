@@ -96,6 +96,7 @@ function check() {
 
   const before = new Map((base?.records ?? []).map(record => [record.article.id, record]));
   const rows = [];
+  let pending = false;
   for (const { category, article, meta } of current.records) {
     const previous = before.get(article.id);
     const changed = !previous || previous.category !== category || previous.article.title !== article.title
@@ -103,11 +104,16 @@ function check() {
       || previous.meta.storedSlug !== meta.storedSlug || previous.article.body !== article.body;
     if (base && !changed) continue;
     const url = `${siteUrl}/news/${article.slug}/`;
+    // 网站上已经能打开的网址保留为链接；尚未发布的网址写成代码样式，避免合并前点开看到 404，
+    // 也避免 GitHub 把紧跟其后的中文说明连进链接。
+    const live = previous && previous.article.status !== "draft" && previous.meta.storedSlug === article.slug;
+    const shown = live ? url : `\`${url}\``;
+    if (article.status !== "draft" && !live) pending = true;
     rows.push([
       article.status === "draft" ? "草稿（不公开）" : previous ? "修改" : "新增",
       article.title,
       meta.generatedDate ? `${article.date}（未填写，按合并当天）` : article.date || "—",
-      article.status === "draft" ? "发布时生成" : meta.generatedSlug ? `${url}（合并后固定）` : url,
+      article.status === "draft" ? "发布时生成" : meta.generatedSlug ? `${shown} （合并后固定）` : shown,
       path.relative(root, meta.file),
     ]);
   }
@@ -116,6 +122,7 @@ function check() {
   if (rows.length) {
     lines.push("| 状态 | 标题 | 日期 | 发布后的网址 | 文件 |", "| --- | --- | --- | --- | --- |");
     for (const row of rows) lines.push(`| ${row.map(cell).join(" | ")} |`);
+    if (pending) lines.push("", "灰色网址要等这个 PR 合并、网站发布完成（约 3 分钟）后才能打开，合并前打开会显示 404。");
   } else {
     lines.push("本次修改不涉及新闻稿。");
   }
