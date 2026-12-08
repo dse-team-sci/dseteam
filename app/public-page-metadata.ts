@@ -8,7 +8,7 @@ import { newsArticleExcerpt, newsArticlePreviewImage } from "./news-excerpt";
 
 import { sitePagePath, sitePath } from "./site-path";
 
-const defaultSiteOrigin = "https://xyy386.github.io";
+const defaultSiteOrigin = "https://dse-team-sci.github.io";
 
 export function siteOrigin(configured = process.env.SITE_ORIGIN) {
   try {

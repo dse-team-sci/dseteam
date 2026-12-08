@@ -46,4 +46,4 @@ npm run build
 
 把本项目的源码放到可启用 Pages 的 GitHub 仓库，在仓库的 **Settings → Pages → Build and deployment** 选择 **GitHub Actions**。工作流使用 Pages 返回的域名和路径重新构建，并部署生成的 `out/`。可在 **Actions → GitHub Pages → Run workflow** 首次发布，之后推送到 `main` 自动更新。
 
-默认项目链接为 [https://xyy386.github.io/dseteam/](https://xyy386.github.io/dseteam/)。本次交付包含本地静态产物和发布工作流。实际访问地址由所选仓库的 Pages 设置决定。
+默认项目链接为 [https://dse-team-sci.github.io/dseteam/](https://dse-team-sci.github.io/dseteam/)。本次交付包含本地静态产物和发布工作流。实际访问地址由所选仓库的 Pages 设置决定。
