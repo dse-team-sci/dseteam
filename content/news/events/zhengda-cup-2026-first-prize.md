@@ -1,7 +1,9 @@
 ---
 title: 团队学生获第十六届“正大杯”全国总决赛一等奖
 date: 2026-05-31
-slug: zhengda-cup-2026-first-prize
+slug: 2026-05-31-zhengda-cup-win
+aliases:
+  - zhengda-cup-2026-first-prize
 cover: /assets/uploads/f36a946b-6782-5835-886c-665b24c654dc.webp
 images:
   - image: /assets/uploads/f36a946b-6782-5835-886c-665b24c654dc.webp

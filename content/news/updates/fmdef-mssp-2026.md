@@ -1,7 +1,9 @@
 ---
 title: 团队在复杂随机系统智能建模研究领域取得新进展
 date: 2026-04-09
-slug: fmdef-mssp-2026
+slug: 2026-04-09-stochastic-modeling
+aliases:
+  - fmdef-mssp-2026
 cover: /assets/uploads/33f3557c-cb56-4d19-8983-5560cd422c49.png
 images:
   - image: /assets/uploads/33f3557c-cb56-4d19-8983-5560cd422c49.png

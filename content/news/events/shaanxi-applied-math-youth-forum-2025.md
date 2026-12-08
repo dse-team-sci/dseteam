@@ -1,7 +1,9 @@
 ---
 title: 第六届陕西省工业与应用数学学会青年学者论坛在我校举办
 date: 2025-10-21
-slug: shaanxi-applied-math-youth-forum-2025
+slug: 2025-10-21-applied-math-forum
+aliases:
+  - shaanxi-applied-math-youth-forum-2025
 cover: /assets/uploads/b57ceba3-6b39-4f67-b7de-b034538a16c0.jpg
 images:
   - image: /assets/uploads/b57ceba3-6b39-4f67-b7de-b034538a16c0.jpg

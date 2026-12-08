@@ -1,7 +1,9 @@
 ---
 title: 团队研究生李思露获批2026年研究生创新基金项目
 date: 2026-06-04
-slug: lisilu-innovation-fund-2026
+slug: 2026-06-04-research-grant
+aliases:
+  - lisilu-innovation-fund-2026
 cover: /assets/uploads/b45f6ec4-1679-4eb1-a0f0-068172fa46a2.png
 images:
   - image: /assets/uploads/b45f6ec4-1679-4eb1-a0f0-068172fa46a2.png

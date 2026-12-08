@@ -1,7 +1,9 @@
 ---
 title: 课题组举行2026-2027学年第一学期第11次学术研讨和研究进展汇报会
 date: 2026-12-07
-slug: 2026-2027-xuenian-di-1-xueqi-di-11-ci-xueshu
+slug: 2026-12-07-seminar-11
+aliases:
+  - 2026-2027-xuenian-di-1-xueqi-di-11-ci-xueshu
 cover: /assets/uploads/guide-2026-12-07-seminar.webp
 images:
   - image: /assets/uploads/guide-2026-12-07-seminar1.webp

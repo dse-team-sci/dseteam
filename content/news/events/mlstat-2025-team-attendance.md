@@ -1,7 +1,9 @@
 ---
 title: 团队研究生参加第三届机器学习与统计学国际会议
 date: 2025-06-21
-slug: mlstat-2025-team-attendance
+slug: 2025-06-21-ml-statistics
+aliases:
+  - mlstat-2025-team-attendance
 cover: /assets/uploads/676acb63-f2ae-42af-8552-e28d65d75b5b.jpg
 images:
   - image: /assets/uploads/676acb63-f2ae-42af-8552-e28d65d75b5b.jpg
