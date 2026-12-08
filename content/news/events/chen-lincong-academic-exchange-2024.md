@@ -1,7 +1,9 @@
 ---
 title: 华侨大学陈林聪教授来理学院作学术交流
 date: 2024-12-26
-slug: chen-lincong-academic-exchange-2024
+slug: 2024-12-26-academic-exchange
+aliases:
+  - chen-lincong-academic-exchange-2024
 cover: /assets/uploads/1eca17a0-f2e6-4ee9-b923-41b0fa0dbe32.png
 images:
   - image: /assets/uploads/1eca17a0-f2e6-4ee9-b923-41b0fa0dbe32.png

@@ -1,7 +1,9 @@
 ---
 title: 团队在多组分混纺纱质量评价研究中取得新进展
 date: 2026-02-21
-slug: fahp-nd-ftopsis-yarn-2026
+slug: 2026-02-21-yarn-quality
+aliases:
+  - fahp-nd-ftopsis-yarn-2026
 cover: /assets/uploads/f8785649-7c04-4e97-abce-0447cc2d7075.png
 images:
   - image: /assets/uploads/f8785649-7c04-4e97-abce-0447cc2d7075.png

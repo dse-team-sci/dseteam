@@ -31,7 +31,7 @@ npm run preview
 
 `app/saved-content.json` 保存页面标题、栏目顺序、论文与获奖表格、旧站新闻编号、配图和版式。字段中的 `markdownFile` 是相对 `content/` 的路径。素材放在 `public/`。
 
-新闻的发布步骤见 [content/news/README.md](content/news/README.md)。新增新闻只需在栏目文件夹上传一份 Markdown（连同照片和 PDF/Word 原文），开头写标题和日期，不再修改 JSON 或登记编号。新闻网址形如 `/news/<slug>/`，首次合并发布时由标题自动生成并写回稿件，之后改标题、日期或栏目都不变。旧站的 `/info/1011/<编号>.htm` 等地址保留为跳转页。
+新闻的发布步骤见 [content/news/README.md](content/news/README.md)。新增新闻只需在栏目文件夹上传一份 Markdown（连同照片和 PDF/Word 原文），开头写标题和日期，不再修改 JSON 或登记编号。新闻网址采用「日期＋短英文主题」，例如 `/news/2026-12-07-seminar-11/`。首次发布时自动生成并写回稿件，之后改标题、日期或栏目都沿用原网址。之前发布的拼音、英文和 `.htm` 地址会跳转到对应新闻。
 
 每个 PR 会运行「News check」：检查稿件格式，在 PR 下列出每篇新闻发布后的网址，并试构建整站。本地可运行 `npm run news:check`。
 

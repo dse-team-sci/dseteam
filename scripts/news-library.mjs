@@ -1,7 +1,6 @@
 // 新闻稿的读取、网址生成与校验。网站构建、发布工作流和导入脚本共用本文件。
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
-import { pinyin } from "pinyin-pro";
 
 export const newsDirectory = "content/news";
 export const newsMediaPrefix = "/assets/news";
@@ -10,7 +9,6 @@ const nonNewsArchiveSlugs = new Set(["publications", "projects", "awards", "pate
 const imageExtension = /\.(?:jpe?g|png|webp|gif|avif|svg)$/i;
 const attachmentExtension = /\.(?:pdf|docx?|xlsx?|pptx?|zip)$/i;
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const maxSlugLength = 50;
 
 // 编辑者可以用中文字段名，冒号用全角或半角均可。
 const fieldNames = new Map(Object.entries({
@@ -140,49 +138,43 @@ function chineseNumber(text) {
     else if (character === "十") { total += (current || 1) * 10; current = 0; }
     else current = digits[character];
   }
-  return String(total + current);
+  return total + current;
 }
 
-const segmenter = new Intl.Segmenter("zh", { granularity: "word" });
-const skippedWords = new Set(["的", "和", "与", "及", "在", "了", "中", "之", "来", "作", "于", "举行", "举办", "召开", "开展"]);
-const han = /^\p{Script=Han}+$/u;
+// 按具体主题到常见类型的顺序匹配，保持网址短且可预测。
+const seminarPattern = /学术研讨|研讨会|组会|研究进展汇报|\bseminar\b/i;
+const topicRules = [
+  [/国家奖学金|\bnational scholarship\b/i, "national-scholarship"],
+  [/随机振动|\brandom vibration\b/i, "random-vibration"],
+  [/混沌.*预测|\bchaos prediction\b/i, "chaos-prediction"],
+  [/随机.*建模|\bstochastic modeling\b/i, "stochastic-modeling"],
+  [/混纺纱.*质量|\byarn quality\b/i, "yarn-quality"],
+  [/市场调查.*培训|正大杯.*培训|\bsurvey contest training\b/i, "survey-contest-training"],
+  [/人工智能创新.*奖|\bai innovation award\b/i, "ai-innovation-award"],
+  [/数学建模.*奖|\b(?:math )?modeling award\b/i, "modeling-award"],
+  [/创新基金|科研基金|获批.*项目|\bresearch grant\b/i, "research-grant"],
+  [/学术交流|学术访问|\bacademic (?:exchange|visit)\b/i, "academic-exchange"],
+  [/获奖|获.*奖|\b(?:award|prize)\b/i, "award"],
+  [/竞赛|比赛|大赛|\b(?:contest|competition)\b/i, "contest"],
+  [/会议|论坛|年会|\b(?:conference|forum|symposium)\b/i, "conference"],
+  [/论文|期刊|\b(?:paper|journal)\b/i, "paper"],
+];
 
-/** 由标题生成网址：中文转拼音，英文和数字保留，去掉标点，按词截断到 60 个字符以内。 */
-export function slugFromTitle(title) {
-  const text = String(title ?? "").normalize("NFKC")
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/<[^>]+>/g, " ")
-    .replace(/\$[^$]*\$/g, " ")
-    .replace(/^(?:本?团队|课题组)/, "")
-    .replace(/第([零〇一二两三四五六七八九十百]+)/g, (_match, number) => `第${chineseNumber(number)}`)
-    .replace(/(\d{4})\s*年(?:度)?/g, "$1 ");
-  const words = [];
-  let previousEnd = -1;
-  for (const { segment, index, isWordLike } of segmenter.segment(text)) {
-    const adjacent = index === previousEnd;
-    previousEnd = index + segment.length;
-    if (!isWordLike || skippedWords.has(segment)) { previousEnd = -1; continue; }
-    if (han.test(segment)) {
-      const syllables = pinyin(segment, { toneType: "none", type: "array", v: true }).join("").toLowerCase().replace(/[^a-z]/g, "");
-      if (!syllables) continue;
-      const previous = words.at(-1);
-      // 紧邻的单字连写：“李|思|露”写作 lisilu，“华|为|杯”写作 huaweibei；“第”和标点总是分隔。
-      const single = segment.length === 1 && segment !== "第";
-      if (single && adjacent && previous?.single) previous.text += syllables;
-      else words.push({ text: syllables, single });
-    } else {
-      for (const part of segment.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().split(/[^a-z0-9]+/)) {
-        if (part) words.push({ text: part, single: false });
-      }
-    }
+export function slugFromTitle(title, category = "events") {
+  const normalized = String(title ?? "").normalize("NFKC")
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]+>|\$[^$]*\$/g, " ");
+  if (seminarPattern.test(normalized)) {
+    const ordinal = /第\s*([0-9]{1,4}|[零〇一二两三四五六七八九十百]+)\s*次/.exec(normalized)
+      ?? /\bseminar\s+#?\s*([0-9]{1,4})\b/i.exec(normalized);
+    if (!ordinal) return "seminar";
+    const value = ordinal[1];
+    const number = /^\d+$/.test(value) ? Number(value) : chineseNumber(value);
+    return number > 0 ? `seminar-${number}` : "seminar";
   }
-  let slug = "";
-  for (const { text: word } of words) {
-    if (slug.endsWith(`-${word}`) || slug === word) continue;
-    const next = slug ? `${slug}-${word}` : word;
-    if (next.length > maxSlugLength) { if (!slug) slug = word.slice(0, maxSlugLength); break; }
-    slug = next;
-  }
-  return slug;
+
+  const topic = topicRules.find(([pattern]) => pattern.test(normalized))?.[1];
+  return topic ?? (category === "updates" ? "research-update" : "team-event");
 }
 
 export function isValidSlug(value) {
@@ -454,7 +446,8 @@ export function loadNews({ root = process.cwd(), content, today = todayInChina()
       || left.category.localeCompare(right.category) || left.article.id.localeCompare(right.article.id));
   for (const record of pending) {
     const date = record.article.date || today;
-    const base = slugFromTitle(record.article.title) || `news-${date}`;
+    const topic = slugFromTitle(record.article.title, record.category);
+    const base = `${date}-${topic}`;
     let slug = base;
     for (let suffix = 2; owners.has(slug); suffix++) slug = `${base}-${suffix}`;
     owners.set(slug, record);

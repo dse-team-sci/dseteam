@@ -1,7 +1,9 @@
 ---
 title: 团队在混沌系统状态预测研究中取得新进展
 date: 2026-06-01
-slug: nscrc-chaos-2026
+slug: 2026-06-01-chaos-prediction
+aliases:
+  - nscrc-chaos-2026
 cover: /assets/uploads/48494261-806b-457e-9362-7696de2f48e0.png
 images:
   - image: /assets/uploads/48494261-806b-457e-9362-7696de2f48e0.png

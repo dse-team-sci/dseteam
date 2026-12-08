@@ -1,7 +1,9 @@
 ---
 title: 团队研究生参加青年统计学家分会2026年年会
 date: 2026-04-16
-slug: young-statisticians-annual-meeting-2026
+slug: 2026-04-16-young-statisticians
+aliases:
+  - young-statisticians-annual-meeting-2026
 cover: /assets/uploads/44f8800f-ad53-4555-89d8-01cca3139d54.jpg
 images:
   - image: /assets/uploads/44f8800f-ad53-4555-89d8-01cca3139d54.jpg

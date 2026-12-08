@@ -1,7 +1,9 @@
 ---
 title: 理学院举办2024年度统计与数据科学青年论坛
 date: 2025-01-08
-slug: statistics-data-science-youth-forum-2024
+slug: 2025-01-08-data-science-forum
+aliases:
+  - statistics-data-science-youth-forum-2024
 cover: /assets/uploads/c8a12bb4-656f-4ad8-8767-78a112408ffe.jpg
 images:
   - image: /assets/uploads/c8a12bb4-656f-4ad8-8767-78a112408ffe.jpg

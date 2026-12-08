@@ -21,7 +21,7 @@ export function parseFrontMatter(source: string): { data: Record<string, unknown
 export function formatFrontMatterField(key: string, value: unknown): string;
 export function stringifyArticleFile(fields: Record<string, unknown>, body: string): string;
 export function addFrontMatterFields(source: string, fields: Record<string, unknown>): string;
-export function slugFromTitle(title: string): string;
+export function slugFromTitle(title: string, category?: string): string;
 export function isValidSlug(value: unknown): value is string;
 export function newsArticleUrl(slug: string): string;
 export function normalizeDate(value: unknown): string | null;
