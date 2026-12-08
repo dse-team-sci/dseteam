@@ -138,7 +138,7 @@
   .home-surface .home-introduction-body { font-size: var(--site-mobile-body-size); line-height: var(--site-mobile-line-height); }
   .home-team-link { margin-top: 18px; }
   .home-latest-news .home-news-item { align-items: center; padding-block: 10px; }
-  .home-latest-news .home-news-item > span { display: -webkit-box; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.65; }
+  .home-latest-news .home-news-item > span { line-height: 1.65; }
 }
 
 /* All three news carousels share the same narrow-page layout. */
