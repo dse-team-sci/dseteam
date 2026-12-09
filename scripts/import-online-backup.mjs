@@ -8,7 +8,10 @@ import { loadNews, stringifyArticleFile } from "./news-library.mjs";
 
 const run = promisify(execFile);
 const root = path.resolve(import.meta.dirname, "..");
-const onlineOrigin = "http://38.64.57.160";
+const onlineOrigin = (process.env.ONLINE_ORIGIN ?? "").replace(/\/+$/, "");
+if (!onlineOrigin) {
+  throw new Error("缺少环境变量 ONLINE_ORIGIN：请先设置线上源站地址再运行导入，例如 ONLINE_ORIGIN=https://源站地址 npm run import:online -- <备份文件>");
+}
 const importLock = path.join(root, ".online-import.lock");
 const sourcePath = path.join(root, "app/saved-content.json");
 const uploadDirectory = path.join(root, "public/assets/uploads");
@@ -17,7 +20,7 @@ const maxBackupBytes = 90 * 1024 * 1024;
 const uploadKey = /^[a-f0-9-]{36}\.(?:jpg|png|webp|gif|pdf|docx|md)$/;
 const backupFormat = "research-team-site-backup-v1";
 const privateFields = new Set(["syncBaseRevision", "editorId", "rowIds", "importWarnings"]);
-const uploadReference = /(^|[\s(<\[\]'"=])(?:(?:https?:)?\/\/38\.64\.57\.160)?(\/api\/(?:media|news-file)\/[^\s<>()\[\]'"?#]+)/g;
+const uploadReference = /(^|[\s(<\[\]'"=])(?:(?:https?:)?\/\/[^\s/()<\[\]'"?#]+)?(\/api\/(?:media|news-file)\/[^\s<>()\[\]'"?#]+)/g;
 
 function sha256(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
