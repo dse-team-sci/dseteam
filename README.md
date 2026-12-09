@@ -1,6 +1,25 @@
 # 研究团队网站静态版
 
-西安工程大学数据驱动的科学工程建模与计算团队的公开网站。Next.js 将页面导出到 `out/`，访客的站内搜索、新闻翻页和浏览均由浏览器与静态文件完成。编辑、审核、登录和备份由原系统管理。
+西安工程大学数据驱动的科学工程建模与计算团队的公开网站。
+
+**在线访问 / Live Demo：** https://dse-team-sci.github.io/dseteam/
+
+## 团队简介
+
+数据驱动的科学工程建模与计算团队依托西安工程大学，以微分方程、动力系统、统计学习与优化方法为理论支撑，围绕“数学模型—数据驱动—数值计算—工程应用”开展研究。四个主要研究方向：
+
+1. 人工智能融合的微分方程数值方法
+2. 数据驱动的复杂系统可计算建模与仿真
+3. 动力系统驱动的数据科学
+4. 纺织材料性能模拟计算
+
+## About (English)
+
+This repository hosts the public website of the Data-Driven Scientific and Engineering Modeling and Computing Team at Xi'an Polytechnic University. The team works on differential equations, dynamical systems, statistical learning and optimization, with research spanning AI-enhanced numerical methods for differential equations, data-driven modeling and simulation of complex systems, dynamical-systems-driven data science, and computational modeling of textile materials.
+
+Live site: https://dse-team-sci.github.io/dseteam/
+
+Next.js 将页面导出到 `out/`，访客的站内搜索、新闻翻页和浏览均由浏览器与静态文件完成。编辑、审核、登录和备份由原系统管理。
 
 本次内容取自 2026 年 12 月 7 日下载的线上备份，线上代码发布编号为 `20261115-184614-category-export`，内容修订为 `8e438079-c9e7-45de-a988-6a2309a84d02`。原样保留 22 篇公开新闻的编号，移除备份中的 10 条草稿及内部编辑字段。150 个公开上传附件已核对备份中的大小和 SHA-256。
 
@@ -51,3 +70,17 @@ npm run build
 把本项目的源码放到可启用 Pages 的 GitHub 仓库，在仓库的 **Settings → Pages → Build and deployment** 选择 **GitHub Actions**。工作流使用 Pages 返回的域名和路径重新构建，并部署生成的 `out/`。可在 **Actions → GitHub Pages → Run workflow** 首次发布，之后推送到 `main` 自动更新。
 
 默认项目链接为 [https://dse-team-sci.github.io/dseteam/](https://dse-team-sci.github.io/dseteam/)。本次交付包含本地静态产物和发布工作流。实际访问地址由所选仓库的 Pages 设置决定。
+
+
+
+
+
+
+
+
+
+
+
+
+
+
