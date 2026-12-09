@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Convert jpg/png images under content/ and public/ to webp in place.
+"""Convert the given jpg/png images to webp in place.
 
-- Max width 1600 px (never upscale), quality 80.
-- The original file is removed after a successful conversion.
-- References in .md/.json files are updated from the old file name to the
-  new .webp name.
-Run from the repository root:  python3 scripts/convert_images.py
+Usage: python3 scripts/convert_images.py <image file> [<image file> ...]
+Only the listed files are converted; the workflow passes the images added
+or modified by a push. Max width 1600 px (never upscale), quality 80.
+The original file is removed after a successful conversion, and references
+in .md/.json files are updated from the old file name to the .webp name.
 """
+import sys
 from pathlib import Path
 
 from PIL import Image
@@ -20,30 +21,36 @@ MAX_WIDTH = 1600
 QUALITY = 80
 
 
-def convert_all():
+def convert_one(path):
+    target = path.with_suffix(".webp")
+    if target.exists():
+        print(f"skip (webp already exists): {path.relative_to(ROOT)}")
+        return None
+    with Image.open(path) as im:
+        if im.mode == "P":
+            im = im.convert("RGBA" if "transparency" in im.info else "RGB")
+        if im.width > MAX_WIDTH:
+            height = round(im.height * MAX_WIDTH / im.width)
+            im = im.resize((MAX_WIDTH, height), Image.LANCZOS)
+        im.save(target, "WEBP", quality=QUALITY, method=6)
+    path.unlink()
+    print(f"converted: {path.relative_to(ROOT)} -> {target.name}")
+    return path.name, target.name
+
+
+def convert_files(candidates):
     renamed = {}
     converted = 0
-    for base in SCAN_DIRS:
-        if not base.exists():
+    for rel in candidates:
+        path = (ROOT / rel).resolve()
+        if path.suffix.lower() not in IMAGE_SUFFIXES or not path.is_file():
             continue
-        for path in sorted(base.rglob("*")):
-            if not path.is_file() or path.suffix.lower() not in IMAGE_SUFFIXES:
-                continue
-            target = path.with_suffix(".webp")
-            if target.exists():
-                print(f"skip (webp already exists): {path.relative_to(ROOT)}")
-                continue
-            with Image.open(path) as im:
-                if im.mode == "P":
-                    im = im.convert("RGBA" if "transparency" in im.info else "RGB")
-                if im.width > MAX_WIDTH:
-                    height = round(im.height * MAX_WIDTH / im.width)
-                    im = im.resize((MAX_WIDTH, height), Image.LANCZOS)
-                im.save(target, "WEBP", quality=QUALITY, method=6)
-            path.unlink()
-            renamed[path.name] = target.name
+        if not any(base in path.parents for base in SCAN_DIRS):
+            continue
+        result = convert_one(path)
+        if result:
+            renamed[result[0]] = result[1]
             converted += 1
-            print(f"converted: {path.relative_to(ROOT)} -> {target.name}")
     return renamed, converted
 
 
@@ -68,7 +75,7 @@ def update_references(renamed):
 
 
 def main():
-    renamed, converted = convert_all()
+    renamed, converted = convert_files(sys.argv[1:])
     changed = update_references(renamed)
     print(f"done: {converted} image(s) converted, {changed} file(s) updated")
 
