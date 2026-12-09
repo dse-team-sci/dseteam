@@ -84,12 +84,18 @@ function check() {
   const siteUrl = (options["site-url"] ?? "").replace(/\/+$/, "");
 
   // 已经写进 main 的网址必须继续可用：要么仍是某篇稿件的 slug，要么列在 aliases 中。
+  // 整篇稿件被删除属于有意操作，列为「删除」并提示，不算错误。
+  const deleted = [];
   if (base) {
     const available = new Set(current.records.flatMap(({ article }) => [article.slug, ...article.aliases]));
-    for (const { article, meta } of base.records) {
-      if (article.status === "draft" || !meta.storedSlug) continue;
-      if (!available.has(meta.storedSlug)) {
+    const currentIds = new Set(current.records.map(({ article }) => article.id));
+    for (const record of base.records) {
+      const { article, meta } = record;
+      if (article.status === "draft" || !meta.storedSlug || available.has(meta.storedSlug)) continue;
+      if (currentIds.has(article.id)) {
         problems.push(`已发布的网址 /news/${meta.storedSlug}/（${article.title}）不再存在。请恢复 slug；确需改网址时，把旧值写入新稿的 aliases`);
+      } else {
+        deleted.push(record);
       }
     }
   }
@@ -118,11 +124,16 @@ function check() {
     ]);
   }
 
+  for (const { article, meta } of deleted) {
+    rows.push(["删除", article.title, article.date || "—", `\`${siteUrl}/news/${meta.storedSlug}/\` （合并后无法打开）`, path.relative(meta.root, meta.file)]);
+  }
+
   const lines = ["### 新闻网址预览", ""];
   if (rows.length) {
     lines.push("| 状态 | 标题 | 日期 | 发布后的网址 | 文件 |", "| --- | --- | --- | --- | --- |");
     for (const row of rows) lines.push(`| ${row.map(cell).join(" | ")} |`);
     if (pending) lines.push("", "灰色网址要等这个 PR 合并、网站发布完成（约 3 分钟）后才能打开，合并前打开会显示 404。");
+    if (deleted.length) lines.push("", "标为「删除」的新闻合并后会从网站消失，原网址显示 404。只想暂时隐藏时，改为在文首写「状态：草稿」，以后恢复时网址不变。");
   } else {
     lines.push("本次修改不涉及新闻稿。");
   }
