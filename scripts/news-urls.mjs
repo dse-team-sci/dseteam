@@ -83,17 +83,18 @@ function check() {
   const base = options.base ? loadBase(options.base) : null;
   const siteUrl = (options["site-url"] ?? "").replace(/\/+$/, "");
 
-  // 已经写进 main 的网址必须继续可用：要么仍是某篇稿件的 slug，要么列在 aliases 中。
-  // 整篇稿件被删除属于有意操作，列为「删除」并提示，不算错误。
+  // 网站不保留旧网址跳转：改 slug 或删除稿件后，原网址合并后都会打不开。两种情况都列出来提醒，不拦截。
   const deleted = [];
+  const notices = [];
   if (base) {
-    const available = new Set(current.records.flatMap(({ article }) => [article.slug, ...article.aliases]));
-    const currentIds = new Set(current.records.map(({ article }) => article.id));
+    const available = new Set(current.records.map(({ article }) => article.slug));
+    const currentById = new Map(current.records.map(record => [record.article.id, record]));
     for (const record of base.records) {
       const { article, meta } = record;
       if (article.status === "draft" || !meta.storedSlug || available.has(meta.storedSlug)) continue;
-      if (currentIds.has(article.id)) {
-        problems.push(`已发布的网址 /news/${meta.storedSlug}/（${article.title}）不再存在。请恢复 slug；确需改网址时，把旧值写入新稿的 aliases`);
+      const now = currentById.get(article.id);
+      if (now) {
+        notices.push(`「${article.title}」的网址将从 /news/${meta.storedSlug}/ 改为 /news/${now.article.slug}/，合并后旧网址打不开。如非有意修改，请把 slug 改回原值`);
       } else {
         deleted.push(record);
       }
@@ -138,7 +139,8 @@ function check() {
     lines.push("本次修改不涉及新闻稿。");
   }
   if (problems.length) lines.push("", "#### 需要修改", "", ...problems.map(problem => `- ${problem}`));
-  if (current.warnings.length) lines.push("", "#### 提示", "", ...current.warnings.map(warning => `- ${warning}`));
+  const hints = [...notices, ...current.warnings];
+  if (hints.length) lines.push("", "#### 提示", "", ...hints.map(hint => `- ${hint}`));
   const report = lines.join("\n") + "\n";
   console.log(report);
   if (options.summary) appendFileSync(options.summary, report);

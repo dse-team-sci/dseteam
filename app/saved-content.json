@@ -1843,31 +1843,6 @@
       "issue": "2025年第76卷第12期；官方封面文件第1页右侧正封面"
     }
   ],
-  "newsRoutes": {
-    "events:chen-lincong-academic-exchange-2024": "10001",
-    "events:statistics-data-science-youth-forum-2024": "10002",
-    "events:mlstat-2025-team-attendance": "10003",
-    "events:shaanxi-applied-math-youth-forum-2025": "10004",
-    "updates:fahp-nd-ftopsis-yarn-2026": "10005",
-    "updates:fmdef-mssp-2026": "10006",
-    "events:young-statisticians-annual-meeting-2026": "10007",
-    "events:zhengda-cup-2026-first-prize": "10008",
-    "updates:nscrc-chaos-2026": "10009",
-    "updates:lisilu-innovation-fund-2026": "10010",
-    "events:1b49c120-62ea-4346-8d21-caed03ec802b": "10011",
-    "events:bf387f7c-ae79-4258-a2d0-51075e91113a": "10012",
-    "events:ad21a277-0d5a-483f-b3a9-88db31438c04": "10013",
-    "events:e112a360-32bc-478a-931d-adaacff74b08": "10014",
-    "events:a2239874-77be-450d-a6f2-7bedc4b5dfea": "10015",
-    "events:cf9b96d9-3479-42a0-b7b0-8035f31ed2f6": "10016",
-    "events:772e9ab2-d8ad-4521-8ead-7c22ace3e826": "10017",
-    "events:c39ec8e7-d431-4fd4-b336-65e6b44b3383": "10018",
-    "events:18090cb1-ef3f-4c6c-afba-8033f5d487b8": "10019",
-    "events:bde3d27f-f04d-4b84-9513-0ad431b16069": "10020",
-    "events:7999b3f2-ca67-41d0-bab8-31f5ef81fbc1": "10021",
-    "events:b2343b5e-9150-45b0-8b16-5ce243af25d2": "10022",
-    "events:guide-2026-12-07-seminar": "10023"
-  },
   "siteChrome": {
     "homeLabel": "首页",
     "homeIntroductionTitle": "课题组简介",

@@ -108,16 +108,6 @@ export function publicPageMetadata(content: SiteContent, path: string): Metadata
   };
 }
 
-/** 旧地址跳转页：canonical 指向新网址，不进入搜索索引。 */
-export function redirectPageMetadata(content: SiteContent, target: string, title: string): Metadata {
-  const canonical = new URL(sitePagePath(target), siteOrigin()).href;
-  return {
-    title: `${searchPlainText(title)}｜${searchPlainText(content.siteName)}`,
-    alternates: { canonical },
-    robots: { index: false, follow: true },
-  };
-}
-
 export function publicSitemap(content: SiteContent): MetadataRoute.Sitemap {
   return [...new Set(publicPages(content).filter((page) => !page.redirect).map((page) => page.path))]
     .map((path) => ({ url: new URL(sitePagePath(path), siteOrigin()).href }));

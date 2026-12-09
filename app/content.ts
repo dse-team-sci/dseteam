@@ -4,7 +4,6 @@ import savedContent from "./saved-content.json";
 import type { SiteChrome } from "./site-chrome";
 import type { JournalCover } from "./journal-covers";
 import type { ImageOwner } from "./image-settings";
-import type { NewsRoutes } from "./news-routes";
 import { isNewsArchive, loadNews } from "../scripts/news-library.mjs";
 
 export type PhotoLayout = { x: number; y: number; w: number; h: number };
@@ -16,10 +15,6 @@ export type NewsArticle = ImageOwner & {
   status: "draft" | "published"; externalUrl: string;
   /** 正式网址 /news/<slug>，首次发布时生成，此后不随标题、日期或栏目变化。 */
   slug: string;
-  /** 曾经使用过的 slug，旧网址会跳转到正式网址。 */
-  aliases: string[];
-  /** 旧站的 /info/1011/<编号>.htm 等地址，只做跳转。 */
-  legacyPaths: string[];
 };
 
 export { isPublishedArticle } from "./home-news";
@@ -60,7 +55,6 @@ export type Appearance = {
   imageFit: "cover" | "contain";
 };
 export type SiteContent = {
-  newsRoutes?: NewsRoutes;
   siteName: string; institution: string; contact: string;
   siteChrome?: SiteChrome;
   journalCovers?: JournalCover[];
@@ -84,7 +78,7 @@ export type SiteContent = {
   customSections: CustomSection[];
 };
 
-type StoredArchive = Omit<ArchiveItem, "newsArticles"> & { newsArticles: Omit<NewsArticle, "body" | "slug" | "aliases" | "legacyPaths">[] };
+type StoredArchive = Omit<ArchiveItem, "newsArticles"> & { newsArticles: Omit<NewsArticle, "body" | "slug">[] };
 type StoredSiteContent = Omit<SiteContent, "archives"> & { archives: StoredArchive[] };
 
 function readMarkdown(file: string) {
@@ -124,9 +118,9 @@ export function getSiteContent(): SiteContent {
     ...archive,
     newsArticles: isNewsArchive(archive)
       ? news.records.filter(record => record.category === archive.slug)
-        .map(record => ({ ...record.article, legacyPaths: record.legacyPaths.map(item => item.path) }))
+        .map(record => record.article)
       : archive.newsArticles.map(article => ({
-        ...article, slug: "", aliases: [], legacyPaths: [],
+        ...article, slug: "",
         body: newsBody(archive.slug, article.id),
       })),
   }));
