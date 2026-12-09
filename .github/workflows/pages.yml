@@ -55,7 +55,7 @@ jobs:
           else
             NEXT_PUBLIC_BASE_PATH="$DEFAULT_BASE_PATH" SITE_ORIGIN="https://${GITHUB_REPOSITORY_OWNER,,}.github.io" npm run build
           fi
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: out
       # 网址已随本次部署生效；写回 main 后，以后改标题、日期或栏目都沿用它。
