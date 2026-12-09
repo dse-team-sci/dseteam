@@ -20,7 +20,7 @@
     "detail": {
       "markdownFile": "pages/home/introduction.md"
     },
-    "background": "/campus-hero-user.png",
+    "background": "/campus-hero-user.webp",
     "backgroundVisibility": 0.74,
     "featureLabel": "",
     "featureTitle": "团队成果与活动",
@@ -61,8 +61,8 @@
     "moreTitle": "更多栏目"
   },
   "backgrounds": {
-    "team": "/campus-arch.jpeg",
-    "outcomes": "/campus-sky.png",
+    "team": "/campus-arch.webp",
+    "outcomes": "/campus-sky.webp",
     "news": "",
     "other": ""
   },
@@ -122,7 +122,7 @@
         "markdownFile": "team/members/01-focus.md"
       },
       "url": "https://math.xpu.edu.cn/info/1191/4379.htm",
-      "photo": "/assets/uploads/6799e1a8-bd3c-4577-afb5-1270f859ac28.jpg"
+      "photo": "/assets/uploads/6799e1a8-bd3c-4577-afb5-1270f859ac28.webp"
     },
     {
       "name": "苏进",
@@ -131,7 +131,7 @@
         "markdownFile": "team/members/02-focus.md"
       },
       "url": "https://math.xpu.edu.cn/info/1197/4408.htm",
-      "photo": "/migrated-media/19ffb937-87fd-430c-bc3d-da90b1abcdc6.jpg"
+      "photo": "/migrated-media/19ffb937-87fd-430c-bc3d-da90b1abcdc6.webp"
     },
     {
       "name": "韩有攀",
@@ -140,7 +140,7 @@
         "markdownFile": "team/members/03-focus.md"
       },
       "url": "https://math.xpu.edu.cn/info/1222/4729.htm",
-      "photo": "/assets/uploads/3c9a5699-fce1-4a46-b9b6-a24f1271567d.jpg"
+      "photo": "/assets/uploads/3c9a5699-fce1-4a46-b9b6-a24f1271567d.webp"
     },
     {
       "name": "王慧敏",
@@ -149,7 +149,7 @@
         "markdownFile": "team/members/04-focus.md"
       },
       "url": "https://math.xpu.edu.cn/info/1209/5144.htm",
-      "photo": "/members/wang.jpg"
+      "photo": "/members/wang.webp"
     },
     {
       "name": "郭琴",
@@ -158,7 +158,7 @@
         "markdownFile": "team/members/05-focus.md"
       },
       "url": "https://math.xpu.edu.cn/info/1203/4496.htm",
-      "photo": "/assets/uploads/7a4b96e7-f275-4448-a0c3-a550f35734f1.jpg"
+      "photo": "/assets/uploads/7a4b96e7-f275-4448-a0c3-a550f35734f1.webp"
     }
   ],
   "directions": [
@@ -166,7 +166,7 @@
       "slug": "ai-pde",
       "title": "人工智能融合的微分方程数值方法",
       "english": "AI + NUMERICAL PDE",
-      "image": "/research-fluid.png",
+      "image": "/research-fluid.webp",
       "equation": "",
       "summary": {
         "markdownFile": "research/ai-pde/summary.md"
@@ -200,7 +200,7 @@
           "description": {
             "markdownFile": "research/ai-pde/papers/01-description.md"
           },
-          "image": "/assets/uploads/15134777-2db6-4b6e-b51b-50b5064ec9f7.png",
+          "image": "/assets/uploads/15134777-2db6-4b6e-b51b-50b5064ec9f7.webp",
           "url": "https://link.springer.com/article/10.1007/s11071-023-08557-w"
         },
         {
@@ -208,7 +208,7 @@
           "description": {
             "markdownFile": "research/ai-pde/papers/02-description.md"
           },
-          "image": "/assets/uploads/9046255e-feda-44ee-a118-d33ecf7ed471.png",
+          "image": "/assets/uploads/9046255e-feda-44ee-a118-d33ecf7ed471.webp",
           "url": "https://www.aimspress.com/article/doi/10.3934/era.2024310"
         },
         {
@@ -216,7 +216,7 @@
           "description": {
             "markdownFile": "research/ai-pde/papers/03-description.md"
           },
-          "image": "/assets/uploads/2bcdb36d-a346-43a6-b7bd-4b7e32eece2f.png",
+          "image": "/assets/uploads/2bcdb36d-a346-43a6-b7bd-4b7e32eece2f.webp",
           "url": "https://pubs.aip.org/cha/article/35/8/083116/3358118/Adaptive-normalizing-flows-for-solving-Fokker"
         },
         {
@@ -224,7 +224,7 @@
           "description": {
             "markdownFile": "research/ai-pde/papers/04-description.md"
           },
-          "image": "/assets/uploads/45a1d16a-c637-42aa-94a7-189be7ac4ace.png",
+          "image": "/assets/uploads/45a1d16a-c637-42aa-94a7-189be7ac4ace.webp",
           "url": "https://applmath.cjoe.ac.cn/jweb_yysxxb/EN/10.20142/j.cnki.amas.202401077"
         }
       ],
@@ -234,7 +234,7 @@
       "slug": "complex-systems",
       "title": "数据驱动的复杂系统可计算建模与仿真",
       "english": "COMPLEX SYSTEMS",
-      "image": "/research-lorenz.png",
+      "image": "/research-lorenz.webp",
       "equation": "",
       "summary": {
         "markdownFile": "research/complex-systems/summary.md"
@@ -268,7 +268,7 @@
           "description": {
             "markdownFile": "research/complex-systems/papers/01-description.md"
           },
-          "image": "/assets/uploads/cb2ac3af-8daa-406e-bccf-238b39adbbcb.png",
+          "image": "/assets/uploads/cb2ac3af-8daa-406e-bccf-238b39adbbcb.webp",
           "url": "https://link.springer.com/article/10.1007/s11071-025-11464-x"
         },
         {
@@ -276,7 +276,7 @@
           "description": {
             "markdownFile": "research/complex-systems/papers/02-description.md"
           },
-          "image": "/assets/uploads/c681108f-e672-4537-8adc-ce12c199fc0e.png",
+          "image": "/assets/uploads/c681108f-e672-4537-8adc-ce12c199fc0e.webp",
           "url": "https://link.springer.com/article/10.1140/epjs/s11734-024-01264-6"
         },
         {
@@ -284,7 +284,7 @@
           "description": {
             "markdownFile": "research/complex-systems/papers/03-description.md"
           },
-          "image": "/assets/uploads/4f39e9f8-e010-44ca-b484-c58ac1ff372e.png",
+          "image": "/assets/uploads/4f39e9f8-e010-44ca-b484-c58ac1ff372e.webp",
           "url": "https://link.springer.com/article/10.1007/s11071-022-08047-5"
         },
         {
@@ -292,7 +292,7 @@
           "description": {
             "markdownFile": "research/complex-systems/papers/04-description.md"
           },
-          "image": "/assets/uploads/72c4ea52-0bf4-4a24-8fcd-4e0e45fe769f.png",
+          "image": "/assets/uploads/72c4ea52-0bf4-4a24-8fcd-4e0e45fe769f.webp",
           "url": "https://www.sciencedirect.com/science/article/pii/S1674200122001134"
         },
         {
@@ -300,7 +300,7 @@
           "description": {
             "markdownFile": "research/complex-systems/papers/05-description.md"
           },
-          "image": "/assets/uploads/b2f1f85f-e921-4eb0-bbf6-7e9febd1c57e.png",
+          "image": "/assets/uploads/b2f1f85f-e921-4eb0-bbf6-7e9febd1c57e.webp",
           "url": "https://doi.org/10.3934/era.2023202"
         }
       ],
@@ -310,7 +310,7 @@
       "slug": "dynamical-data-science",
       "title": "动力系统驱动的数据科学",
       "english": "DYNAMICAL DATA SCIENCE",
-      "image": "/research-flow-matching.png",
+      "image": "/research-flow-matching.webp",
       "equation": "",
       "summary": {
         "markdownFile": "research/dynamical-data-science/summary.md"
@@ -344,7 +344,7 @@
           "description": {
             "markdownFile": "research/dynamical-data-science/papers/01-description.md"
           },
-          "image": "/assets/uploads/8915650f-6e72-4a4a-aca8-24c298096c54.png",
+          "image": "/assets/uploads/8915650f-6e72-4a4a-aca8-24c298096c54.webp",
           "url": "https://www.sciencedirect.com/science/article/abs/pii/S0960077926007575"
         },
         {
@@ -352,7 +352,7 @@
           "description": {
             "markdownFile": "research/dynamical-data-science/papers/02-description.md"
           },
-          "image": "/assets/uploads/3b1cd14d-d4ac-458f-b40f-6cb6279b8818.png",
+          "image": "/assets/uploads/3b1cd14d-d4ac-458f-b40f-6cb6279b8818.webp",
           "url": "https://www.sciencedirect.com/science/article/pii/S0888327026003262"
         },
         {
@@ -360,7 +360,7 @@
           "description": {
             "markdownFile": "research/dynamical-data-science/papers/03-description.md"
           },
-          "image": "/assets/uploads/6078ce92-c55c-4b07-9c9a-65f15cc70729.png",
+          "image": "/assets/uploads/6078ce92-c55c-4b07-9c9a-65f15cc70729.webp",
           "url": "https://doi.org/10.3934/math.2022570"
         }
       ],
@@ -370,7 +370,7 @@
       "slug": "textile-simulation",
       "title": "纺织材料性能模拟计算",
       "english": "TEXTILE SIMULATION",
-      "image": "/research-textile-compute.png",
+      "image": "/research-textile-compute.webp",
       "equation": "",
       "summary": {
         "markdownFile": "research/textile-simulation/summary.md"
@@ -404,7 +404,7 @@
           "description": {
             "markdownFile": "research/textile-simulation/papers/01-description.md"
           },
-          "image": "/assets/uploads/18e82dec-c8e1-4a6b-b0c2-386e59b99a23.png",
+          "image": "/assets/uploads/18e82dec-c8e1-4a6b-b0c2-386e59b99a23.webp",
           "url": "https://link.springer.com/article/10.1007/s40815-026-02255-6"
         }
       ],
@@ -436,7 +436,7 @@
       "summary": {
         "markdownFile": "outcomes/publications/summary.md"
       },
-      "cover": "/assets/uploads/a0e0265e-9270-4bf8-ad10-609165c4a552.png",
+      "cover": "/assets/uploads/a0e0265e-9270-4bf8-ad10-609165c4a552.webp",
       "gallery": [
         {
           "label": "论文封面",
@@ -792,7 +792,7 @@
       "summary": {
         "markdownFile": "outcomes/projects/summary.md"
       },
-      "cover": "/assets/uploads/899983fe-bf1e-44e6-a391-d73999e34a56.png",
+      "cover": "/assets/uploads/899983fe-bf1e-44e6-a391-d73999e34a56.webp",
       "gallery": [
         {
           "label": "项目主图",
@@ -838,41 +838,41 @@
       "summary": {
         "markdownFile": "outcomes/awards/summary.md"
       },
-      "cover": "/assets/uploads/98e9db4a-49d4-49c0-b2f2-51d6bf16a77b.jpg",
+      "cover": "/assets/uploads/98e9db4a-49d4-49c0-b2f2-51d6bf16a77b.webp",
       "gallery": [
         {
           "label": "社会实践优秀指导教师",
-          "image": "/assets/uploads/3d1c5ec2-c40f-46a7-a2fe-00cba9bcacf2.png",
+          "image": "/assets/uploads/3d1c5ec2-c40f-46a7-a2fe-00cba9bcacf2.webp",
           "caption": ""
         },
         {
           "label": "导师团合影",
-          "image": "/assets/uploads/98e9db4a-49d4-49c0-b2f2-51d6bf16a77b.jpg",
+          "image": "/assets/uploads/98e9db4a-49d4-49c0-b2f2-51d6bf16a77b.webp",
           "caption": ""
         },
         {
           "label": "导师团合影",
-          "image": "/assets/uploads/aac05a4f-97b3-4359-9a05-bf9bee0b28e0.jpg",
+          "image": "/assets/uploads/aac05a4f-97b3-4359-9a05-bf9bee0b28e0.webp",
           "caption": ""
         },
         {
           "label": "导师团交流",
-          "image": "/assets/uploads/5503c352-c975-4e74-94ee-cdbde1afb8f1.jpg",
+          "image": "/assets/uploads/5503c352-c975-4e74-94ee-cdbde1afb8f1.webp",
           "caption": ""
         },
         {
           "label": "导师团座谈",
-          "image": "/assets/uploads/25fdb5bd-706d-4992-8751-46cb8275d431.jpg",
+          "image": "/assets/uploads/25fdb5bd-706d-4992-8751-46cb8275d431.webp",
           "caption": ""
         },
         {
           "label": "第三届陕西省数学类专业课堂教学竞赛特等奖",
-          "image": "/assets/uploads/56924a72-897c-4303-9550-65188464de80.jpg",
+          "image": "/assets/uploads/56924a72-897c-4303-9550-65188464de80.webp",
           "caption": ""
         },
         {
           "label": "陕西省数学会2023年青年教师优秀论文二等奖",
-          "image": "/assets/uploads/866a687e-496b-436f-bf8b-9a3f0f21eb9d.jpg",
+          "image": "/assets/uploads/866a687e-496b-436f-bf8b-9a3f0f21eb9d.webp",
           "caption": ""
         }
       ],
@@ -892,26 +892,26 @@
       "summary": {
         "markdownFile": "outcomes/patents/summary.md"
       },
-      "cover": "/assets/uploads/3bfaeea9-368c-42ed-b624-0cefdbb1e9da.png",
+      "cover": "/assets/uploads/3bfaeea9-368c-42ed-b624-0cefdbb1e9da.webp",
       "gallery": [
         {
           "label": "用于纱线配方优化的性能预测方法、系统及存储介质",
-          "image": "/assets/uploads/4a1178c5-7076-4228-a054-5f6715949b29.jpg",
+          "image": "/assets/uploads/4a1178c5-7076-4228-a054-5f6715949b29.webp",
           "caption": ""
         },
         {
           "label": "多组分纤维复合纱线综合性能评估与智能预测系统 V1.0（软件著作权）",
-          "image": "/assets/uploads/c93b9a46-276f-48ac-88bf-ad978a4ba684.png",
+          "image": "/assets/uploads/c93b9a46-276f-48ac-88bf-ad978a4ba684.webp",
           "caption": ""
         },
         {
           "label": "合金热处理设备中以自由落体方式换样的装置",
-          "image": "/assets/uploads/8f9958ca-a18a-493a-92f2-e37d476593ed.jpg",
+          "image": "/assets/uploads/8f9958ca-a18a-493a-92f2-e37d476593ed.webp",
           "caption": ""
         },
         {
           "label": "喷嘴间隙可调的环缝式气体雾化器",
-          "image": "/assets/uploads/9d34f462-8853-457f-858a-0199028f51b9.jpg",
+          "image": "/assets/uploads/9d34f462-8853-457f-858a-0199028f51b9.webp",
           "caption": ""
         }
       ],
@@ -942,7 +942,7 @@
       "summary": {
         "markdownFile": "pages/news/events/summary.md"
       },
-      "cover": "/campus-arch.jpeg",
+      "cover": "/campus-arch.webp",
       "gallery": [
         {
           "label": "活动现场",
@@ -986,7 +986,7 @@
         "详情链接"
       ],
       "summary": "",
-      "cover": "/campus-arch.jpeg",
+      "cover": "/campus-arch.webp",
       "gallery": [
         {
           "label": "论文封面",
@@ -1031,7 +1031,7 @@
         },
         {
           "label": "新图片",
-          "image": "/migrated-media/31d0c2ab-8828-43b0-8e04-20e7e588e4bc.png",
+          "image": "/migrated-media/31d0c2ab-8828-43b0-8e04-20e7e588e4bc.webp",
           "caption": "论文的架构图",
           "layout": {
             "x": 0,
@@ -1067,7 +1067,7 @@
           "body": {
             "markdownFile": "education/subsections/education-courses/body.md"
           },
-          "image": "/assets/uploads/dd701b73-9491-4ff3-926a-b14db9db625f.png",
+          "image": "/assets/uploads/dd701b73-9491-4ff3-926a-b14db9db625f.webp",
           "url": "",
           "items": []
         },
@@ -1095,7 +1095,7 @@
             {
               "title": "“华为杯” 第八届中国研究生人工智能创新大赛二等奖",
               "description": "",
-              "image": "/assets/uploads/cbd74230-281f-438b-be86-7fe5ec0488e4.png",
+              "image": "/assets/uploads/cbd74230-281f-438b-be86-7fe5ec0488e4.webp",
               "url": ""
             },
             {
@@ -1586,7 +1586,7 @@
           "body": {
             "markdownFile": "education/subsections/education-graduate-destinations/body.md"
           },
-          "image": "/assets/uploads/f8712edb-a345-470f-833b-4f36330c05e6.jpg",
+          "image": "/assets/uploads/f8712edb-a345-470f-833b-4f36330c05e6.webp",
           "url": "",
           "items": []
         },
@@ -1596,7 +1596,7 @@
           "body": {
             "markdownFile": "education/subsections/education-teaching-awards/body.md"
           },
-          "image": "/assets/uploads/cf10c821-f4df-4dd8-aba9-dabdf954e659.png",
+          "image": "/assets/uploads/cf10c821-f4df-4dd8-aba9-dabdf954e659.webp",
           "url": "",
           "items": []
         }
@@ -1851,10 +1851,10 @@
     "footerAddress": "地址：陕西省西安市临潼区陕鼓大道58号",
     "teamLogo": "/brand/team-computational-crystal.svg",
     "teamEnglishName": "Data-Driven Modeling and Computation for Science and Engineering Research Group",
-    "universityLogo": "/brand/xpu-emblem.png",
+    "universityLogo": "/brand/xpu-emblem.webp",
     "universityName": "西安工程大学",
     "universityUrl": "",
-    "schoolLogo": "/brand/school-of-science-logo.png",
+    "schoolLogo": "/brand/school-of-science-logo.webp",
     "schoolName": "理学院",
     "schoolUrl": "https://math.xpu.edu.cn",
     "journalsTitle": "发表期刊",
