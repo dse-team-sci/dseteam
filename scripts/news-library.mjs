@@ -12,6 +12,7 @@ const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 // 编辑者可以用中文字段名，冒号用全角或半角均可。
 const fieldNames = new Map(Object.entries({
+  id: "id",
   title: "title", 标题: "title",
   date: "date", 日期: "date", 发布日期: "date",
   slug: "slug", 网址: "slug",
@@ -339,6 +340,10 @@ function readArticle(source, legacy) {
   const dateSource = date ? "front-matter" : nameDate && normalizeDate(nameDate) ? "name" : "missing";
   if (!date && dateSource === "name") date = nameDate;
 
+  // 稿件标识默认取文件夹名或文件名；旧稿改成文件夹后在文首保留 id，旧站编号和 /archive 旧地址仍对应同一篇。
+  const id = text(data.id) || source.id;
+  if (text(data.id) && !isValidSlug(id)) problems.push(`${label}稿件标识 id 只能用小写字母、数字和连字符：${id}`);
+
   const slug = text(data.slug);
   if (slug && !isValidSlug(slug)) problems.push(`${label}网址 slug 只能用小写字母、数字和连字符：${slug}`);
   const aliases = (Array.isArray(data.aliases) ? data.aliases : data.aliases ? [data.aliases] : []).map(text).filter(Boolean);
@@ -365,7 +370,7 @@ function readArticle(source, legacy) {
   }
 
   const article = {
-    id: source.id,
+    id,
     title,
     date,
     summary: text(data.summary),
@@ -418,14 +423,16 @@ export function loadNews({ root = process.cwd(), content, today = todayInChina()
   const seenIds = new Map();
   for (const source of sources) {
     const result = readArticle({ ...source, root }, legacyJson.get(`${source.category}\u0000${source.id}`));
-    legacyJson.delete(`${source.category}\u0000${source.id}`);
     problems.push(...result.problems);
     if (!result.article) continue;
-    if (seenIds.has(source.id)) {
-      problems.push(`稿件标识 ${source.id} 同时出现在 ${seenIds.get(source.id)} 和 ${source.category}，请为其中一篇改名`);
+    const id = result.article.id;
+    legacyJson.delete(`${source.category}\u0000${source.id}`);
+    legacyJson.delete(`${source.category}\u0000${id}`);
+    if (seenIds.has(id)) {
+      problems.push(`稿件标识 ${id} 同时出现在 ${seenIds.get(id)} 和 ${path.relative(root, source.file)}，请为其中一篇改名`);
       continue;
     }
-    seenIds.set(source.id, source.category);
+    seenIds.set(id, path.relative(root, source.file));
     records.push({ category: source.category, article: result.article, meta: result.meta });
   }
   for (const key of legacyJson.keys()) problems.push(`saved-content.json 登记的新闻 ${key.replace("\u0000", ":")} 找不到 Markdown 正文`);
