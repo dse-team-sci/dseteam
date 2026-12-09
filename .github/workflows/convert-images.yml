@@ -15,7 +15,6 @@ on:
       - 'public/**/*.JPG'
       - 'public/**/*.JPEG'
       - 'public/**/*.PNG'
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -30,11 +29,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install pillow
-      - run: python3 scripts/convert_images.py
+      - name: Convert new or changed images only
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            echo "No base commit to diff against; nothing to convert."
+            exit 0
+          fi
+          git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- content public | grep -iE '\.(jpg|jpeg|png)$' > /tmp/changed-images.txt || true
+          if [ ! -s /tmp/changed-images.txt ]; then
+            echo "No new images in this push."
+            exit 0
+          fi
+          cat /tmp/changed-images.txt
+          xargs -a /tmp/changed-images.txt -d '\n' python3 scripts/convert_images.py
       - name: Commit converted images
         run: |
           git config user.name "github-actions[bot]"
