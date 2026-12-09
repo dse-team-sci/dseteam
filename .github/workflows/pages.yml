@@ -34,7 +34,7 @@ jobs:
           base_path="/$name"
           if [ "${name,,}" = "${GITHUB_REPOSITORY_OWNER,,}.github.io" ]; then base_path=""; fi
           echo "base-path=$base_path" >> "$GITHUB_OUTPUT"
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
         id: pages
         if: steps.repository.outputs.pages-enabled == 'true'
       - uses: actions/setup-node@v6
