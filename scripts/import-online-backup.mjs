@@ -98,7 +98,7 @@ function newsPathSegment(value) {
 function newsArticleFile(article, body, existing) {
   return stringifyArticleFile({
     title: article.title, date: article.date,
-    slug: existing?.slug, aliases: existing?.aliases,
+    slug: existing?.slug,
     status: article.status === "draft" ? "draft" : undefined,
     pinned: article.pinned === true ? true : undefined,
     cover: article.thumbnail,
@@ -111,7 +111,7 @@ function newsArticleFile(article, body, existing) {
 
 function currentNewsUrls() {
   try {
-    return new Map(loadNews({ root }).records.map(({ article }) => [article.id, { slug: article.slug, aliases: article.aliases }]));
+    return new Map(loadNews({ root }).records.map(({ article }) => [article.id, { slug: article.slug }]));
   } catch (error) {
     throw new Error("无法读取当前新闻网址，已停止导入以免改变已发布的链接：" + error.message);
   }
@@ -121,7 +121,6 @@ function publicSnapshot(content, uploads) {
   const existingUrls = currentNewsUrls();
   let draftsRemoved = 0;
   const referenced = new Set();
-  const activeRoutes = new Set();
 
   const archives = content.archives.map(archive => {
     const newsArticles = archive.newsArticles.filter(article => {
@@ -129,14 +128,10 @@ function publicSnapshot(content, uploads) {
         draftsRemoved++;
         return false;
       }
-      activeRoutes.add(archive.slug + ":" + encodeURIComponent(article.id));
       return true;
     });
     return { ...archive, newsArticles };
   });
-  const newsRoutes = Object.fromEntries(
-    Object.entries(content.newsRoutes ?? {}).filter(([key]) => activeRoutes.has(key))
-  );
 
   // 只沿用公开页面字段和这些字段引用的附件。
   function rewrite(value) {
@@ -161,7 +156,7 @@ function publicSnapshot(content, uploads) {
     customSections, journalCovers, siteChrome } = content;
   const fields = { revision: "", siteName, institution, contact, contactDetails, hero, sectionTitles,
     sectionIntros, pageText, backgrounds, backgroundVisibility, appearance, appearanceMobile,
-    members, directions, archives, customSections, journalCovers, newsRoutes, siteChrome };
+    members, directions, archives, customSections, journalCovers, siteChrome };
   const snapshot = rewrite(fields);
   const newsFiles = new Map();
   const occupiedPaths = new Set();
@@ -277,7 +272,7 @@ async function importBackup(file) {
     await verifyOnlineVersion(manifest);
     await publishSnapshot(stage, snapshot, markdownFiles, stagedUploads);
     console.log(`线上发布 ${manifest.releaseId}，内容修订 ${manifest.revision}`);
-    console.log(`正文哈希 ${manifest.contentHash}，导入 ${newsCount} 篇新闻和 ${markdownFiles.size - newsCount} 份其他 Markdown 内容，保留 ${referenced.size} 个公开附件和 ${Object.keys(snapshot.newsRoutes).length} 个历史新闻编号，移除 ${draftsRemoved} 条草稿。`);
+    console.log(`正文哈希 ${manifest.contentHash}，导入 ${newsCount} 篇新闻和 ${markdownFiles.size - newsCount} 份其他 Markdown 内容，保留 ${referenced.size} 个公开附件，移除 ${draftsRemoved} 条草稿。`);
   } catch (error) {
     preserveStage = error instanceof AggregateError;
     throw error;

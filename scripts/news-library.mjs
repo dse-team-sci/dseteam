@@ -4,7 +4,7 @@ import path from "node:path";
 
 export const newsDirectory = "content/news";
 export const newsMediaPrefix = "/assets/news";
-export const legacyCategoryCodes = { events: "1011", updates: "1012" };
+const newsCategorySlugs = new Set(["events", "updates"]);
 const nonNewsArchiveSlugs = new Set(["publications", "projects", "awards", "patents", "more"]);
 const imageExtension = /\.(?:jpe?g|png|webp|gif|avif|svg)$/i;
 const attachmentExtension = /\.(?:pdf|docx?|xlsx?|pptx?|zip)$/i;
@@ -12,11 +12,9 @@ const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 // 编辑者可以用中文字段名，冒号用全角或半角均可。
 const fieldNames = new Map(Object.entries({
-  id: "id",
   title: "title", 标题: "title",
   date: "date", 日期: "date", 发布日期: "date",
   slug: "slug", 网址: "slug",
-  aliases: "aliases", 旧网址: "aliases",
   status: "status", 状态: "status",
   cover: "thumbnail", thumbnail: "thumbnail", 封面: "thumbnail",
   images: "images", 图片: "images",
@@ -206,7 +204,7 @@ export function todayInChina(now = new Date()) {
 /* ---------- 读取稿件 ---------- */
 
 export function isNewsArchive(archive) {
-  return Object.hasOwn(legacyCategoryCodes, archive.slug) || archive.homeAnchor === "news" && !nonNewsArchiveSlugs.has(archive.slug);
+  return newsCategorySlugs.has(archive.slug) || archive.homeAnchor === "news" && !nonNewsArchiveSlugs.has(archive.slug);
 }
 
 function text(value) {
@@ -340,14 +338,8 @@ function readArticle(source, legacy) {
   const dateSource = date ? "front-matter" : nameDate && normalizeDate(nameDate) ? "name" : "missing";
   if (!date && dateSource === "name") date = nameDate;
 
-  // 稿件标识默认取文件夹名或文件名；旧稿改成文件夹后在文首保留 id，旧站编号和 /archive 旧地址仍对应同一篇。
-  const id = text(data.id) || source.id;
-  if (text(data.id) && !isValidSlug(id)) problems.push(`${label}稿件标识 id 只能用小写字母、数字和连字符：${id}`);
-
   const slug = text(data.slug);
   if (slug && !isValidSlug(slug)) problems.push(`${label}网址 slug 只能用小写字母、数字和连字符：${slug}`);
-  const aliases = (Array.isArray(data.aliases) ? data.aliases : data.aliases ? [data.aliases] : []).map(text).filter(Boolean);
-  for (const alias of aliases) if (!isValidSlug(alias)) problems.push(`${label}旧网址 aliases 格式不正确：${alias}`);
 
   body = rewriteBodyReferences(source, body, problems, label);
   const images = normalizeImages(data.images, source, problems, label);
@@ -370,7 +362,7 @@ function readArticle(source, legacy) {
   }
 
   const article = {
-    id,
+    id: source.id,
     title,
     date,
     summary: text(data.summary),
@@ -385,25 +377,8 @@ function readArticle(source, legacy) {
     externalUrl: text(data.externalUrl),
     ...(data.imageSettings && typeof data.imageSettings === "object" ? { imageSettings: data.imageSettings } : {}),
     slug,
-    aliases,
   };
   return { article, problems, meta: { ...source, dateSource, storedSlug: slug, hasTitleField: Boolean(text(data.title)) } };
-}
-
-export function readLegacyRoutes(newsRoutes) {
-  const byId = new Map();
-  for (const [key, number] of Object.entries(newsRoutes ?? {})) {
-    const separator = key.indexOf(":");
-    const category = key.slice(0, separator);
-    let id;
-    try { id = decodeURIComponent(key.slice(separator + 1)); } catch { continue; }
-    const code = legacyCategoryCodes[category];
-    if (!code || !/^[1-9]\d*$/.test(String(number))) continue;
-    const paths = byId.get(id) ?? [];
-    paths.push({ category, path: `/info/${code}/${number}.htm`, number: String(number) });
-    byId.set(id, paths);
-  }
-  return byId;
 }
 
 /**
@@ -425,27 +400,23 @@ export function loadNews({ root = process.cwd(), content, today = todayInChina()
     const result = readArticle({ ...source, root }, legacyJson.get(`${source.category}\u0000${source.id}`));
     problems.push(...result.problems);
     if (!result.article) continue;
-    const id = result.article.id;
     legacyJson.delete(`${source.category}\u0000${source.id}`);
-    legacyJson.delete(`${source.category}\u0000${id}`);
-    if (seenIds.has(id)) {
-      problems.push(`稿件标识 ${id} 同时出现在 ${seenIds.get(id)} 和 ${path.relative(root, source.file)}，请为其中一篇改名`);
+    if (seenIds.has(source.id)) {
+      problems.push(`稿件标识 ${source.id} 同时出现在 ${seenIds.get(source.id)} 和 ${path.relative(root, source.file)}，请为其中一篇改名`);
       continue;
     }
-    seenIds.set(id, path.relative(root, source.file));
+    seenIds.set(source.id, path.relative(root, source.file));
     records.push({ category: source.category, article: result.article, meta: result.meta });
   }
   for (const key of legacyJson.keys()) problems.push(`saved-content.json 登记的新闻 ${key.replace("\u0000", ":")} 找不到 Markdown 正文`);
 
   const owners = new Map();
-  const claim = (slug, record, kind) => {
-    const owner = owners.get(slug);
-    if (owner && owner !== record) problems.push(`网址 /news/${slug} 同时属于「${owner.article.title}」和「${record.article.title}」（${kind}），请修改其中一篇的 slug`);
-    else owners.set(slug, record);
-  };
   for (const record of records) {
-    if (record.article.slug) claim(record.article.slug, record, "slug");
-    for (const alias of record.article.aliases) claim(alias, record, "aliases");
+    const slug = record.article.slug;
+    if (!slug) continue;
+    const owner = owners.get(slug);
+    if (owner) problems.push(`网址 /news/${slug} 同时属于「${owner.article.title}」和「${record.article.title}」，请修改其中一篇的 slug`);
+    else owners.set(slug, record);
   }
 
   const pending = records.filter(record => !record.article.slug && record.article.status === "published")
@@ -467,13 +438,6 @@ export function loadNews({ root = process.cwd(), content, today = todayInChina()
       record.meta.generatedDate = today;
     }
   }
-
-  const legacy = readLegacyRoutes(site.newsRoutes);
-  const byId = new Map(records.map(record => [record.article.id, record]));
-  for (const id of legacy.keys()) {
-    if (!byId.has(id)) warnings.push(`历史新闻编号对应的稿件 ${id} 已不存在，原 .htm 地址将无法打开`);
-  }
-  for (const record of records) record.legacyPaths = legacy.get(record.article.id) ?? [];
 
   return { site, records, problems, warnings, categories: [...categories] };
 }
