@@ -1,5 +1,8 @@
 name: Convert images to WebP
 
+# 推送 jpg/png 后转成 webp 并提交回同一分支（规则见 scripts/convert_images.py）。
+# 用 GITHUB_TOKEN 推送的提交不会触发其他工作流，所以推送后用 workflow_dispatch
+# 重新启动 News check（PR 分支）或 GitHub Pages（main），让新的提交也有检查结果。
 on:
   push:
     paths:
@@ -18,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: webp-${{ github.ref }}
@@ -39,26 +43,52 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+          base="$BEFORE"
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            # A new branch (e.g. "Create a new branch" when uploading on GitHub) has no
+            # previous commit: compare with where it left the default branch.
+            base=$(git merge-base "origin/$DEFAULT_BRANCH" "$AFTER" || true)
+          fi
+          if [ -z "$base" ]; then
             echo "No base commit to diff against; nothing to convert."
             exit 0
           fi
-          git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- content public | grep -iE '\.(jpg|jpeg|png)$' > /tmp/changed-images.txt || true
-          if [ ! -s /tmp/changed-images.txt ]; then
-            echo "No new images in this push."
-            exit 0
-          fi
-          cat /tmp/changed-images.txt
-          xargs -a /tmp/changed-images.txt -d '\n' python3 scripts/convert_images.py
+          # -z keeps Chinese and spaced file names intact. The .webp files of the push are
+          # passed too: an uploaded webp wins over a same-name jpg/png of the same push.
+          git diff -z --name-only --no-renames --diff-filter=AM "$base" "$AFTER" -- content public > "$RUNNER_TEMP/changed"
+          xargs -0 -r -a "$RUNNER_TEMP/changed" python3 scripts/convert_images.py
       - name: Commit converted images
+        id: commit
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add -A -- content public app
           if git diff --cached --quiet; then
             echo "No images to convert."
+            exit 0
+          fi
+          git commit -m "chore: auto-convert images to webp"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$BRANCH"; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git pull --rebase origin "$BRANCH" || exit 1
+          done
+          exit 1
+      - name: Re-run checks on the converted commit
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ "$BRANCH" = "$DEFAULT_BRANCH" ]; then
+            gh workflow run pages.yml --ref "$BRANCH"
           else
-            git commit -m "chore: auto-convert images to webp"
-            git push
+            gh workflow run news-check.yml --ref "$BRANCH"
           fi
