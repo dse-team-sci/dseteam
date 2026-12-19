@@ -26,7 +26,7 @@ export const defaultSiteChrome: Required<Omit<SiteChrome, "imageSettings">> & Im
   footerCopyright: "© 西安工程大学 · 数据驱动的科学工程建模与计算团队 版权所有",
   footerAddress: "地址：陕西省西安市临潼区陕鼓大道58号",
   teamLogo: "/brand/team-computational-crystal.svg",
-  teamEnglishName: "Data-Driven Modeling and Computation for Science and Engineering Research Group",
+  teamEnglishName: "Data-Driven Modeling and Computation for Science and Engineering Research Team",
   universityLogo: "/brand/xpu-emblem.png",
   universityName: "西安工程大学",
   universityUrl: "https://www.xpu.edu.cn",
