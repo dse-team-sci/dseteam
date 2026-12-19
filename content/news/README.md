@@ -25,7 +25,7 @@
      ![研讨现场](现场1.jpg)
      ```
 
-   - 新闻照片（jpg、png、webp）。正文里用 `![说明](照片文件名)` 放在指定位置；没写进正文的照片自动按文件名顺序排在文末，第一张照片作为列表和首页封面。
+   - 新闻照片（jpg、png、webp）。正文里用 `![说明](照片文件名)` 放在指定位置；没写进正文的照片自动按文件名顺序排在文末，第一张照片作为列表和首页封面。上传后 jpg、png 会自动转成同名 webp，正文里的文件名随之改好；要换掉已发布的照片，上传同名的新照片（jpg、png 或 webp 均可）即可覆盖。
    - 需要提供下载的 PDF 或 Word 原文（可选）。文件夹里只有一份时自动作为「下载原文件」。
 
 2. **上传并发起审核**。在 GitHub 打开栏目文件夹（例如 `content/news/events/`），点 **Add file → Upload files**，把整个文件夹拖进去。页面下方选 **Create a new branch for this commit and start a pull request**，点 **Propose changes**，再点 **Create pull request**。

@@ -1,0 +1,23 @@
+name: Convert images test
+
+# 修改转换脚本或其工作流时，跑 scripts/test_convert_images.py。
+on:
+  pull_request:
+    paths:
+      - 'scripts/convert_images.py'
+      - 'scripts/test_convert_images.py'
+      - '.github/workflows/convert-images*.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python3 scripts/test_convert_images.py
