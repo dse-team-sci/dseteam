@@ -1,6 +1,6 @@
 # 数据驱动的科学工程建模与计算团队
 
-**DSE Team — Data-Driven Scientific & Engineering Modeling and Computing Team, Xi'an Polytechnic University**
+**DSE Team — Data-Driven Modeling and Computation for Science and Engineering Research Team, Xi'an Polytechnic University**
 
 **在线访问：** https://dse-team-sci.github.io/dseteam/
 
