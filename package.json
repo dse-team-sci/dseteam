@@ -12,7 +12,8 @@
     "preview": "node scripts/preview.mjs",
     "news:check": "node scripts/news-urls.mjs check --base origin/main",
     "news:assign": "node scripts/news-urls.mjs assign",
-    "import:online": "node scripts/import-online-backup.mjs"
+    "import:online": "node scripts/import-online-backup.mjs",
+    "export:materials": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/export-materials.mjs"
   },
   "dependencies": {
     "embla-carousel-react": "8.6.0",
