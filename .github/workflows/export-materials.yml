@@ -1,0 +1,46 @@
+name: 分类资料导出
+
+# 在 Actions 页面手动运行，生成按栏目整理的文字、图片及附件 ZIP，可在本次运行页面的 Artifacts 下载。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: export-materials
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: 生成分类资料包
+        id: materials
+        env:
+          TZ: Asia/Shanghai
+        run: npm run export:materials
+      - name: 上传资料包
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.materials.outputs.file }}
+          archive: false
+          retention-days: 14
+          if-no-files-found: error
+      - name: 写入运行摘要
+        env:
+          ZIP_NAME: ${{ steps.materials.outputs.name }}
+        run: |
+          {
+            echo "### 分类资料导出完成"
+            echo
+            echo "在本页下方 **Artifacts** 中下载 \`${ZIP_NAME}.zip\`，保留 14 天。"
+            echo "资料包用于查阅整理；恢复网站请使用仓库中的源文件。"
+          } >> "$GITHUB_STEP_SUMMARY"
